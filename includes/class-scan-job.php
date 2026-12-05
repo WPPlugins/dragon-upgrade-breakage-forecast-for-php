@@ -71,7 +71,7 @@ final class Scan_Job {
 	/**
 	 * Versions a scan can target.
 	 */
-	const TARGETS = array( '8.1', '8.2', '8.3', '8.4', '8.5' );
+	const TARGETS = array( '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' );
 
 	/**
 	 * Lowest and highest PHP version a scan can check from (WP-CLI --from).
@@ -502,6 +502,22 @@ final class Scan_Job {
 	}
 
 	/**
+	 * The site PHP that updates are checked against: the full running version
+	 * when a web request checks from the PHP it runs on, else the major.minor
+	 * the scan checks from (WP-CLI's --from or the recorded site PHP).
+	 *
+	 * @param string $current Major.minor the scan checks from.
+	 * @return string
+	 */
+	private static function update_php( string $current ): string {
+		if ( null === self::$php && ! self::is_cli() && PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION === $current ) {
+			return PHP_VERSION;
+		}
+
+		return $current;
+	}
+
+	/**
 	 * Starts a new scan, replacing the last result.
 	 *
 	 * @param string      $target    Target PHP version.
@@ -540,10 +556,11 @@ final class Scan_Job {
 				return new \WP_Error( 'no_table', __( 'The findings table could not be created, so no scan can run.', 'dragon-upgrade-breakage-forecast-for-php' ) );
 			}
 
-			$records = array();
+			$records    = array();
+			$update_php = self::update_php( $current );
 			foreach ( null === $packages ? Package_Finder::all() : $packages as $package ) {
 				if ( is_array( $package ) ) {
-					$records[] = array_merge( $package, Update_Info::for_package( $package ) );
+					$records[] = array_merge( $package, Update_Info::for_package( $package, $update_php ) );
 				}
 			}
 			if ( array() === $records ) {
@@ -601,6 +618,7 @@ final class Scan_Job {
 		self::$abandoned = false;
 		self::register_fatal_handlers();
 		gc_mem_caches();
+		$finished = '';
 
 		try {
 			$state = Scan_State::load();
@@ -654,7 +672,11 @@ final class Scan_Job {
 				return $result;
 			}
 
-			return self::result( $state, false );
+			if ( 'done' === $state->status() ) {
+				$finished = $state->id();
+			}
+
+			$result = self::result( $state, false );
 		} finally {
 			self::$job       = null;
 			self::$in_flight = null;
@@ -663,6 +685,19 @@ final class Scan_Job {
 				Lock::release();
 			}
 		}
+
+		if ( '' !== $finished ) {
+			/**
+			 * Fires once when a scan has checked every plugin and theme and its
+			 * result is saved, after the scan lock is released. Not fired for a
+			 * paused, cancelled or failed scan.
+			 *
+			 * @param string $scan_id The finished scan's id.
+			 */
+			do_action( 'dragonphpcompatibilitychecker_scan_finished', $finished );
+		}
+
+		return $result;
 	}
 
 	/**

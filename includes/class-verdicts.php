@@ -302,14 +302,14 @@ final class Verdicts {
 		foreach ( $active as $record ) {
 			$out[] = array(
 				'package'  => $record,
-				'step'     => self::step_for( $record ),
+				'step'     => self::step_for( $record, $state->target() ),
 				'inactive' => false,
 			);
 		}
 		foreach ( $inactive as $record ) {
 			$out[] = array(
 				'package'  => $record,
-				'step'     => self::step_for( $record ),
+				'step'     => self::step_for( $record, $state->target() ),
 				'inactive' => true,
 			);
 		}
@@ -320,11 +320,18 @@ final class Verdicts {
 	 * Next step for one package record.
 	 *
 	 * @param array $record Package record.
-	 * @return string 'update', 'custom' or 'contact'.
+	 * @param string $target PHP version the scan checked for.
+	 * @return string 'update', 'update_after_switch', 'update_needs_php', 'custom' or 'contact'.
 	 */
-	private static function step_for( array $record ): string {
+	private static function step_for( array $record, string $target = '' ): string {
 		if ( true === ( $record['update_available'] ?? null ) ) {
 			return 'update';
+		}
+		$needs = (string) ( $record['update_requires_php'] ?? '' );
+		if ( '' !== $needs ) {
+			// The update installs once the site runs the PHP this scan checked for.
+			$needs_minor = preg_match( '/^([0-9]+\.[0-9]+)/', $needs, $m ) ? $m[1] : $needs;
+			return '' !== $target && version_compare( $needs_minor, $target, '<=' ) ? 'update_after_switch' : 'update_needs_php';
 		}
 		if ( false === ( $record['from_wporg'] ?? null ) ) {
 			return 'custom';
@@ -389,6 +396,10 @@ final class Verdicts {
 		switch ( $step ) {
 			case 'update':
 				return __( 'An update is available: update, then scan again', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'update_after_switch':
+				return __( 'Its update needs the newer PHP: update right after you switch, then scan again', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'update_needs_php':
+				return __( 'The update needs a newer PHP than this site runs: contact the author with the findings below', 'dragon-upgrade-breakage-forecast-for-php' );
 			case 'custom':
 				return __( 'Not from WordPress.org: ask whoever maintains it', 'dragon-upgrade-breakage-forecast-for-php' );
 		}

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Dragon Upgrade Breakage Forecast for PHP 1.0.1\n"
+"Project-Id-Version: Dragon Upgrade Breakage Forecast for PHP 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dragon-upgrade-breakage-forecast-for-php\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T06:30:50+00:00\n"
+"POT-Creation-Date: 2026-12-05T03:39:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: dragon-upgrade-breakage-forecast-for-php\n"
@@ -23,7 +23,7 @@ msgstr ""
 
 #. Description of the plugin
 #: dragon-upgrade-breakage-forecast-for-php.php
-msgid "Check your plugins and themes for code that breaks on PHP 8.1 to 8.5 before you upgrade. Precise, local, no account."
+msgid "Check your plugins and themes for code that breaks on PHP 8.1 to 8.6 before you upgrade. Precise, local, no account."
 msgstr ""
 
 #. Author of the plugin
@@ -174,7 +174,7 @@ msgid "Verdict"
 msgstr ""
 
 #: admin/views/partials/packages.php:62
-#: includes/class-verdicts.php:348
+#: includes/class-verdicts.php:355
 msgid "Will break"
 msgstr ""
 
@@ -203,7 +203,7 @@ msgid "Inactive"
 msgstr ""
 
 #: admin/views/partials/packages.php:97
-#: includes/class-verdicts.php:360
+#: includes/class-verdicts.php:367
 msgid "Not checked"
 msgstr ""
 
@@ -214,29 +214,39 @@ msgid_plural "%s skipped"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: 1: version number of the update, 2: PHP version it needs, for example 8.3.
+#: admin/views/partials/packages.php:120
+msgid "Version %1$s needs PHP %2$s"
+msgstr ""
+
+#. translators: %s: PHP version the update needs, for example 8.3.
+#: admin/views/partials/packages.php:123
+msgid "Needs PHP %s"
+msgstr ""
+
 #. translators: %s: version number of the available update.
-#: admin/views/partials/packages.php:119
+#: admin/views/partials/packages.php:126
 msgid "Version %s available"
 msgstr ""
 
-#: admin/views/partials/packages.php:121
+#: admin/views/partials/packages.php:128
 msgid "Available"
 msgstr ""
 
-#: admin/views/partials/packages.php:123
+#: admin/views/partials/packages.php:130
 msgid "Not from WordPress.org"
 msgstr ""
 
-#: admin/views/partials/packages.php:125
+#: admin/views/partials/packages.php:132
 msgid "None"
 msgstr ""
 
-#: admin/views/partials/packages.php:128
+#: admin/views/partials/packages.php:135
 msgid "Unknown"
 msgstr ""
 
 #. translators: %s: number of findings.
-#: admin/views/partials/packages.php:142
+#: admin/views/partials/packages.php:149
 msgid "%s finding"
 msgid_plural "%s findings"
 msgstr[0] ""
@@ -367,6 +377,11 @@ msgstr ""
 msgid "(version %s)"
 msgstr ""
 
+#. translators: 1: version number of the update, 2: PHP version it needs, for example 8.3.
+#: admin/views/partials/what-first.php:61
+msgid "(version %1$s needs PHP %2$s)"
+msgstr ""
+
 #: admin/views/screen.php:29
 msgid "Export findings as CSV"
 msgstr ""
@@ -437,11 +452,12 @@ msgstr ""
 #: includes/class-admin.php:388
 #: includes/class-admin.php:436
 #: includes/class-admin.php:462
+#: includes/class-review-prompt.php:147
 msgid "Permission denied."
 msgstr ""
 
 #: includes/class-admin.php:273
-#: includes/class-scan-job.php:522
+#: includes/class-scan-job.php:538
 msgid "Choose a PHP version above the one this site runs."
 msgstr ""
 
@@ -601,726 +617,872 @@ msgid "Class named \"_\""
 msgstr ""
 
 #: includes/class-explanations.php:135
+msgid "return inside a finally block"
+msgstr ""
+
+#: includes/class-explanations.php:137
+msgid "Constructor or destructor that returns a value"
+msgstr ""
+
+#: includes/class-explanations.php:139
+msgid "Name PHP now reserves"
+msgstr ""
+
+#: includes/class-explanations.php:141
+msgid "__debugInfo() declared to return null"
+msgstr ""
+
+#: includes/class-explanations.php:143
+msgid "is_a() with a class name string"
+msgstr ""
+
+#: includes/class-explanations.php:145
+msgid "Session handler without create_sid() or validateId()"
+msgstr ""
+
+#: includes/class-explanations.php:147
 msgid "PHP compatibility issue"
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:275
+#: includes/class-explanations.php:340
 msgid "This function was removed in PHP %s. When the code calls it, PHP stops with a fatal error (\"Call to undefined function\") and the page or request that ran it fails. It only happens when that line actually runs, so a feature can look fine until someone uses it."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.1.
-#: includes/class-explanations.php:279
+#: includes/class-explanations.php:344
 msgid "PHP %s marked this function as deprecated. It still works, but every call writes a \"Deprecated\" notice to the error log, and a future PHP version is expected to remove it, at which point the call becomes a fatal error."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.4.
-#: includes/class-explanations.php:283
+#: includes/class-explanations.php:348
 msgid "PHP %s marked this constant as deprecated. The code keeps working, but each use writes a \"Deprecated\" notice to the error log, and the constant is expected to disappear in a later PHP version."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:287
+#: includes/class-explanations.php:352
 msgid "Since PHP %s this function needs more arguments than the code passes. Older PHP versions only wrote a \"Deprecated\" notice; now the call throws an ArgumentCountError, which stops the request with a fatal error unless the code catches it."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.4.
-#: includes/class-explanations.php:291
+#: includes/class-explanations.php:356
 msgid "Since PHP %s, calling this function with this number of arguments is deprecated. It still works, but each call writes a \"Deprecated\" notice to the error log, and the behaviour is expected to change or stop in a later version."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:295
+#: includes/class-explanations.php:360
 msgid "A function named __autoload() is no longer allowed from PHP %s. PHP refuses to compile the file, so everything that loads it fails with a fatal error, even if the function is never called."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.5.
-#: includes/class-explanations.php:299
+#: includes/class-explanations.php:364
 msgid "Text between backticks runs a shell command. PHP %s deprecates this syntax: the file still works, but PHP writes a \"Deprecated\" notice when it compiles the file, and the syntax is expected to be removed."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.5.
-#: includes/class-explanations.php:303
+#: includes/class-explanations.php:368
 msgid "A case or default label in a switch ends with a semicolon instead of a colon. PHP accepted both, but PHP %s deprecates the semicolon form and writes a \"Deprecated\" notice when it compiles the file."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.2.
-#: includes/class-explanations.php:307
+#: includes/class-explanations.php:372
 msgid "The string uses the ${var} form to insert a variable. PHP %s deprecates it in favour of {$var}: the string still works, but PHP writes a \"Deprecated\" notice when it compiles the file."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.2.
-#: includes/class-explanations.php:311
+#: includes/class-explanations.php:376
 msgid "The code stores a value in an object property that the class never declares. From PHP %s each time that happens PHP writes a \"Deprecated\" notice to the error log. It still works today, but PHP plans to turn it into an error."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.1.
-#: includes/class-explanations.php:315
+#: includes/class-explanations.php:380
 msgid "From PHP %s the $GLOBALS array is read-only as a whole: only single entries such as $GLOBALS['name'] can be changed. Replacing it or passing it by reference stops the code with a fatal error."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.5.
-#: includes/class-explanations.php:319
+#: includes/class-explanations.php:384
 msgid "PHP fills a local $http_response_header variable after an HTTP request made with functions such as file_get_contents(). PHP %s deprecates reading it and writes a \"Deprecated\" notice when it compiles the file."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.4.
-#: includes/class-explanations.php:323
+#: includes/class-explanations.php:388
 msgid "A typed parameter has a default of null without saying the type may be null. PHP %s deprecates this shortcut: the code still works, but PHP writes a \"Deprecated\" notice when it compiles the file."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:327
+#: includes/class-explanations.php:392
 msgid "Two ternary operators (a ? b : c) are chained without parentheses, which PHP evaluated in a surprising order. From PHP %s this is a fatal error when the file is compiled, so nothing in the file runs."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.5.
-#: includes/class-explanations.php:331
+#: includes/class-explanations.php:396
 msgid "The code uses a long cast name such as (integer), (boolean), (double) or (binary). PHP %s deprecates these in favour of the short names; the cast still works, but PHP writes a \"Deprecated\" notice when it compiles the file."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.5.
-#: includes/class-explanations.php:335
+#: includes/class-explanations.php:400
 msgid "The code uses null as an array key. PHP silently turned it into an empty string; PHP %s deprecates this and writes a \"Deprecated\" notice each time it happens."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:339
+#: includes/class-explanations.php:404
 msgid "The class refers to parent:: but does not extend another class. From PHP %s this is a fatal error when the file is compiled, so nothing in the file runs."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:343
+#: includes/class-explanations.php:408
 msgid "The class has a method with the same name as the class, which old PHP treated as its constructor. From PHP %s that method is no longer called when the object is created, so the object is not set up and the code fails later in ways that are hard to trace."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:347
+#: includes/class-explanations.php:412
 msgid "The code reads a variable that PHP used to fill in automatically and stopped filling in from PHP %s. The variable is now undefined: PHP logs an \"Undefined variable\" message (a warning from PHP 8.0, a notice before) and the code gets null instead of the value it expects."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.2.
-#: includes/class-explanations.php:351
+#: includes/class-explanations.php:416
 msgid "A callback is written as a string or array that starts with self, parent or static, such as \"self::method\". PHP %s deprecates these forms: they still work, but each use writes a \"Deprecated\" notice to the error log."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:355
+#: includes/class-explanations.php:420
 msgid "The code uses the (real) or (unset) cast, which PHP %s removed. PHP refuses to compile the file, so everything that loads it fails with a fatal error."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:359
+#: includes/class-explanations.php:424
 msgid "A parameter with a default value comes before a parameter without one, so the default can never be used. From PHP %s PHP writes a \"Deprecated\" notice when it compiles the file. The code still runs."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:363
+#: includes/class-explanations.php:428
 msgid "A class, interface, trait or function uses a name that PHP %s reserved for the language itself. PHP refuses to compile the file, so everything that loads it fails with a fatal error."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.1.
-#: includes/class-explanations.php:367
+#: includes/class-explanations.php:432
 msgid "The class implements a built-in PHP interface (such as ArrayAccess, Countable or Iterator) or extends a built-in PHP class (such as FilterIterator or ArrayObject), but the method does not declare the return type PHP %s added to the method it overrides. The code still works, but PHP writes a \"Deprecated\" notice when it loads the class."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.1.
-#: includes/class-explanations.php:371
+#: includes/class-explanations.php:436
 msgid "The class implements the Serializable interface without the newer __serialize() and __unserialize() methods. From PHP %s PHP writes a \"Deprecated\" notice when it loads the class. Serialization still works."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:375
+#: includes/class-explanations.php:440
 msgid "A method that is not static is called statically, as Class::method(). PHP 7 only wrote a \"Deprecated\" notice; from PHP %s the call throws an Error that stops the request with a fatal error."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:379
+#: includes/class-explanations.php:444
 msgid "The code reads a character or element with curly braces, as $str{0}. PHP %s no longer accepts this syntax and refuses to compile the file, so everything that loads it fails with a fatal error."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.4.
-#: includes/class-explanations.php:383
+#: includes/class-explanations.php:448
 msgid "The code stops the request by passing E_USER_ERROR to trigger_error(). PHP %s deprecates this: it still stops the request, but PHP also writes a \"Deprecated\" notice."
 msgstr ""
 
 #. translators: %s: PHP version, for example 8.4.
-#: includes/class-explanations.php:387
+#: includes/class-explanations.php:452
 msgid "A class is named \"_\". PHP %s deprecates this name, which PHP plans to use for its own syntax, and writes a \"Deprecated\" notice when it compiles the file."
 msgstr ""
 
+#. translators: %s: PHP version, for example 8.6.
+#: includes/class-explanations.php:456
+msgid "A return statement inside a finally block throws away the result or the exception of the try block. PHP %s deprecates it and writes a \"Deprecated\" notice when it compiles the file, each time the file is loaded; a later version is expected to refuse it."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.6.
+#: includes/class-explanations.php:460
+msgid "A constructor or destructor returns a value, or contains yield, which makes it a generator. PHP always ignored the value. PHP %s deprecates both and writes a \"Deprecated\" notice when it compiles the file; a later version is expected to refuse them."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.6.
+#: includes/class-explanations.php:464
+msgid "PHP %s reserves this name for its own syntax: \"let\" and \"is\" as the name of a class, function, constant or imported name, \"_\" as a constant or imported name, \"readonly\" as a function name and \"namespace\" as a class constant. The code still works, but PHP writes a \"Deprecated\" notice, and a later version is expected to refuse the name."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.6.
+#: includes/class-explanations.php:468
+msgid "The __debugInfo() method is declared to return null as well as an array. PHP %s deprecates returning null from it and writes a \"Deprecated\" notice when it compiles the class."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.6.
+#: includes/class-explanations.php:472
+msgid "The code passes a class name string to is_a() or is_subclass_of() without allowing strings, so the call can only return false and the check probably never worked. PHP %s deprecates the call, and each call writes a \"Deprecated\" notice."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.6.
+#: includes/class-explanations.php:476
+msgid "A session handler class lacks create_sid() or validateId(), which PHP 9.0 is expected to require. From PHP %s, PHP writes a warning to the error log each time the class is declared; sessions keep working."
+msgstr ""
+
 #. translators: %s: PHP version, for example 8.0.
-#: includes/class-explanations.php:391
+#: includes/class-explanations.php:480
 msgid "This code behaves differently from PHP %s. See the PHP manual for details."
 msgstr ""
 
-#: includes/class-explanations.php:424
+#: includes/class-explanations.php:513
 msgid "Replace the call with the alternative listed in the PHP manual, or remove it."
 msgstr ""
 
-#: includes/class-explanations.php:427
+#: includes/class-explanations.php:516
 msgid "Replace it with the alternative listed in the PHP manual."
 msgstr ""
 
-#: includes/class-explanations.php:429
+#: includes/class-explanations.php:518
 msgid "Rename the function and register it with spl_autoload_register()."
 msgstr ""
 
-#: includes/class-explanations.php:431
+#: includes/class-explanations.php:520
 msgid "Replace the backticks with a call to shell_exec(), or avoid running shell commands at all."
 msgstr ""
 
-#: includes/class-explanations.php:433
+#: includes/class-explanations.php:522
 msgid "Replace the semicolon after the case or default label with a colon."
 msgstr ""
 
-#: includes/class-explanations.php:435
+#: includes/class-explanations.php:524
 msgid "Write {$var} instead of ${var} inside the string."
 msgstr ""
 
-#: includes/class-explanations.php:437
+#: includes/class-explanations.php:526
 msgid "Declare the property in the class, or add the #[\\AllowDynamicProperties] attribute to the class."
 msgstr ""
 
-#: includes/class-explanations.php:439
+#: includes/class-explanations.php:528
 msgid "Change single entries, as $GLOBALS['name'] = $value, or copy $GLOBALS into a local array and work on the copy."
 msgstr ""
 
-#: includes/class-explanations.php:441
+#: includes/class-explanations.php:530
 msgid "Call http_get_last_response_headers() after the request instead of reading the variable."
 msgstr ""
 
-#: includes/class-explanations.php:443
+#: includes/class-explanations.php:532
 msgid "Make the type nullable on purpose: write ?Type $param = null."
 msgstr ""
 
-#: includes/class-explanations.php:445
+#: includes/class-explanations.php:534
 msgid "Add parentheses to show which ternary runs first, or rewrite it as an if statement."
 msgstr ""
 
-#: includes/class-explanations.php:447
+#: includes/class-explanations.php:536
 msgid "Use the short cast name: (int), (bool), (float) or (string)."
 msgstr ""
 
-#: includes/class-explanations.php:449
+#: includes/class-explanations.php:538
 msgid "Use an empty string as the key, or check for null before using the value as a key."
 msgstr ""
 
-#: includes/class-explanations.php:451
+#: includes/class-explanations.php:540
 msgid "Remove the parent:: call, or make the class extend the class it meant to call."
 msgstr ""
 
-#: includes/class-explanations.php:453
+#: includes/class-explanations.php:542
 msgid "Rename the method to __construct(), or add a __construct() method that calls it."
 msgstr ""
 
-#: includes/class-explanations.php:455
+#: includes/class-explanations.php:544
 msgid "Use error_get_last() for the last error message, or file_get_contents( 'php://input' ) for the raw request body."
 msgstr ""
 
-#: includes/class-explanations.php:457
+#: includes/class-explanations.php:546
 msgid "Use the class name instead, for example array( self::class, 'method' ), or a closure."
 msgstr ""
 
-#: includes/class-explanations.php:459
+#: includes/class-explanations.php:548
 msgid "Replace (real) with (float), and (unset) $value with null."
 msgstr ""
 
-#: includes/class-explanations.php:461
+#: includes/class-explanations.php:550
 msgid "Remove the default value from the earlier parameter, or move the parameters with defaults to the end."
 msgstr ""
 
-#: includes/class-explanations.php:463
+#: includes/class-explanations.php:552
 msgid "Rename the class, interface, trait or function, and update the code that uses it."
 msgstr ""
 
-#: includes/class-explanations.php:465
+#: includes/class-explanations.php:554
 msgid "Add the return type the interface declares, or add the #[\\ReturnTypeWillChange] attribute while the code must still run on PHP 8.0 or older."
 msgstr ""
 
-#: includes/class-explanations.php:467
+#: includes/class-explanations.php:556
 msgid "Add __serialize() and __unserialize() methods next to serialize() and unserialize()."
 msgstr ""
 
-#: includes/class-explanations.php:469
+#: includes/class-explanations.php:558
 msgid "Create an object and call the method on it, or declare the method static if it does not use $this."
 msgstr ""
 
-#: includes/class-explanations.php:471
+#: includes/class-explanations.php:560
 msgid "Use square brackets: write $str[0] instead of $str{0}."
 msgstr ""
 
-#: includes/class-explanations.php:473
+#: includes/class-explanations.php:562
 msgid "Throw an exception, or call exit() with a message, instead of passing E_USER_ERROR."
 msgstr ""
 
-#: includes/class-explanations.php:475
+#: includes/class-explanations.php:564
 msgid "Rename the class and update the code that uses it."
 msgstr ""
 
-#: includes/class-explanations.php:477
+#: includes/class-explanations.php:566
+msgid "Move the return after the try statement, or store the value in a variable inside finally and return it after the try statement."
+msgstr ""
+
+#: includes/class-explanations.php:568
+msgid "Drop the value from the return statement, or move the code with yield into a separate method."
+msgstr ""
+
+#: includes/class-explanations.php:570
+msgid "Rename the class, function, constant or alias, and update the code that uses it."
+msgstr ""
+
+#: includes/class-explanations.php:572
+msgid "Declare the return type as array and return an empty array instead of null."
+msgstr ""
+
+#: includes/class-explanations.php:574
+msgid "Pass true as the third argument when the first one is a class name, as is_a( $class, Parent::class, true )."
+msgstr ""
+
+#: includes/class-explanations.php:576
+msgid "Add create_sid() and validateId() methods to the class, or extend SessionHandler, which has both."
+msgstr ""
+
+#: includes/class-explanations.php:578
 msgid "See the PHP manual page linked below for the replacement."
 msgstr ""
 
-#: includes/class-explanations.php:491
+#: includes/class-explanations.php:592
 msgid "Delete it; E_STRICT errors are no longer raised"
 msgstr ""
 
-#: includes/class-explanations.php:493
+#: includes/class-explanations.php:594
 msgid "Use Pdo\\Mysql::ATTR_COMPRESS"
 msgstr ""
 
-#: includes/class-explanations.php:495
+#: includes/class-explanations.php:596
 msgid "Use Pdo\\Mysql::ATTR_DIRECT_QUERY"
 msgstr ""
 
-#: includes/class-explanations.php:497
+#: includes/class-explanations.php:598
 msgid "Use Pdo\\Mysql::ATTR_FOUND_ROWS"
 msgstr ""
 
-#: includes/class-explanations.php:499
+#: includes/class-explanations.php:600
 msgid "Use Pdo\\Mysql::ATTR_IGNORE_SPACE"
 msgstr ""
 
-#: includes/class-explanations.php:501
+#: includes/class-explanations.php:602
 msgid "Use Pdo\\Mysql::ATTR_INIT_COMMAND"
 msgstr ""
 
-#: includes/class-explanations.php:503
+#: includes/class-explanations.php:604
 msgid "Use Pdo\\Mysql::ATTR_LOCAL_INFILE"
 msgstr ""
 
-#: includes/class-explanations.php:505
+#: includes/class-explanations.php:606
 msgid "Use Pdo\\Mysql::ATTR_LOCAL_INFILE_DIRECTORY"
 msgstr ""
 
-#: includes/class-explanations.php:507
+#: includes/class-explanations.php:608
 msgid "Use Pdo\\Mysql::ATTR_MULTI_STATEMENTS"
 msgstr ""
 
-#: includes/class-explanations.php:509
+#: includes/class-explanations.php:610
 msgid "Use Pdo\\Mysql::ATTR_SERVER_PUBLIC_KEY"
 msgstr ""
 
-#: includes/class-explanations.php:511
+#: includes/class-explanations.php:612
 msgid "Use Pdo\\Mysql::ATTR_SSL_CA"
 msgstr ""
 
-#: includes/class-explanations.php:513
+#: includes/class-explanations.php:614
 msgid "Use Pdo\\Mysql::ATTR_SSL_CAPATH"
 msgstr ""
 
-#: includes/class-explanations.php:515
+#: includes/class-explanations.php:616
 msgid "Use Pdo\\Mysql::ATTR_SSL_CERT"
 msgstr ""
 
-#: includes/class-explanations.php:517
+#: includes/class-explanations.php:618
 msgid "Use Pdo\\Mysql::ATTR_SSL_CIPHER"
 msgstr ""
 
-#: includes/class-explanations.php:519
+#: includes/class-explanations.php:620
 msgid "Use Pdo\\Mysql::ATTR_SSL_KEY"
 msgstr ""
 
-#: includes/class-explanations.php:521
+#: includes/class-explanations.php:622
 msgid "Use Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT"
 msgstr ""
 
-#: includes/class-explanations.php:523
+#: includes/class-explanations.php:624
 msgid "Use Pdo\\Mysql::ATTR_USE_BUFFERED_QUERY"
 msgstr ""
 
-#: includes/class-explanations.php:525
+#: includes/class-explanations.php:626
 msgid "Use Pdo\\Pgsql::ATTR_DISABLE_PREPARES"
 msgstr ""
 
-#: includes/class-explanations.php:527
+#: includes/class-explanations.php:628
 msgid "Use Pdo\\Sqlite::ATTR_EXTENDED_RESULT_CODES"
 msgstr ""
 
-#: includes/class-explanations.php:529
+#: includes/class-explanations.php:630
 msgid "Use Pdo\\Sqlite::ATTR_OPEN_FLAGS"
 msgstr ""
 
-#: includes/class-explanations.php:531
+#: includes/class-explanations.php:632
 msgid "Use Pdo\\Sqlite::ATTR_READONLY_STATEMENT"
 msgstr ""
 
-#: includes/class-explanations.php:533
+#: includes/class-explanations.php:634
 msgid "Use Pdo\\Sqlite::DETERMINISTIC"
 msgstr ""
 
-#: includes/class-explanations.php:535
+#: includes/class-explanations.php:636
 msgid "Use Pdo\\Sqlite::OPEN_CREATE"
 msgstr ""
 
-#: includes/class-explanations.php:537
+#: includes/class-explanations.php:638
 msgid "Use Pdo\\Sqlite::OPEN_READONLY"
 msgstr ""
 
-#: includes/class-explanations.php:539
+#: includes/class-explanations.php:640
 msgid "Use Pdo\\Sqlite::OPEN_READWRITE"
 msgstr ""
 
-#: includes/class-explanations.php:541
+#: includes/class-explanations.php:642
 msgid "Delete it; the constant has no effect"
 msgstr ""
 
-#: includes/class-explanations.php:543
+#: includes/class-explanations.php:644
 msgid "Delete it; the flag has no effect"
 msgstr ""
 
-#: includes/class-explanations.php:545
+#: includes/class-explanations.php:646
 msgid "Delete it; the option has no effect"
 msgstr ""
 
-#: includes/class-explanations.php:547
+#: includes/class-explanations.php:648
 msgid "Delete the call; CurlHandle objects are freed automatically"
 msgstr ""
 
-#: includes/class-explanations.php:549
+#: includes/class-explanations.php:650
 msgid "Delete the call; CurlShareHandle objects are freed automatically"
 msgstr ""
 
-#: includes/class-explanations.php:551
+#: includes/class-explanations.php:652
 msgid "Delete the call; GdImage objects are freed automatically"
 msgstr ""
 
-#: includes/class-explanations.php:553
+#: includes/class-explanations.php:654
 msgid "Delete the call; OpenSSLAsymmetricKey objects are freed automatically"
 msgstr ""
 
-#: includes/class-explanations.php:555
+#: includes/class-explanations.php:656
 msgid "Delete the call; OpenSSLCertificate objects are freed automatically"
 msgstr ""
 
-#: includes/class-explanations.php:557
+#: includes/class-explanations.php:658
 msgid "Delete the call; XMLParser objects are freed automatically"
 msgstr ""
 
-#: includes/class-explanations.php:559
+#: includes/class-explanations.php:660
 msgid "Delete the call; external entities are disabled by default since libxml 2.9"
 msgstr ""
 
-#: includes/class-explanations.php:561
+#: includes/class-explanations.php:662
 msgid "Delete the call; finfo objects are freed automatically"
 msgstr ""
 
-#: includes/class-explanations.php:563
+#: includes/class-explanations.php:664
 msgid "Delete the call; no replacement"
 msgstr ""
 
-#: includes/class-explanations.php:565
+#: includes/class-explanations.php:666
 msgid "Delete the call; reconnect explicitly if needed"
 msgstr ""
 
-#: includes/class-explanations.php:567
+#: includes/class-explanations.php:668
 msgid "Delete the call; the syslog constants are always defined"
 msgstr ""
 
-#: includes/class-explanations.php:569
+#: includes/class-explanations.php:670
 msgid "Fetch rows and print them yourself"
 msgstr ""
 
-#: includes/class-explanations.php:571
+#: includes/class-explanations.php:672
 msgid "Magic quotes were removed; delete the call"
 msgstr ""
 
-#: includes/class-explanations.php:573
+#: includes/class-explanations.php:674
 msgid "Magic quotes were removed; treat the result as false"
 msgstr ""
 
-#: includes/class-explanations.php:575
+#: includes/class-explanations.php:676
 msgid "No replacement"
 msgstr ""
 
-#: includes/class-explanations.php:577
+#: includes/class-explanations.php:678
 msgid "No replacement; build the pattern yourself"
 msgstr ""
 
-#: includes/class-explanations.php:579
+#: includes/class-explanations.php:680
 msgid "Pass array( $object, 'method' ) callables to xml_set_*_handler()"
 msgstr ""
 
-#: includes/class-explanations.php:581
+#: includes/class-explanations.php:682
 msgid "Pass the paged-results control to ldap_search()"
 msgstr ""
 
-#: includes/class-explanations.php:583
+#: includes/class-explanations.php:684
 msgid "Run KILL through mysqli_query()"
 msgstr ""
 
-#: includes/class-explanations.php:585
+#: includes/class-explanations.php:686
 msgid "Run the matching FLUSH statement through mysqli_query()"
 msgstr ""
 
-#: includes/class-explanations.php:587
+#: includes/class-explanations.php:688
 msgid "Sort the results in PHP"
 msgstr ""
 
-#: includes/class-explanations.php:589
+#: includes/class-explanations.php:690
 msgid "The xmlrpc extension moved to PECL in PHP 8.0"
 msgstr ""
 
-#: includes/class-explanations.php:591
+#: includes/class-explanations.php:692
 msgid "Use MT_RAND_MT19937"
 msgstr ""
 
-#: includes/class-explanations.php:593
+#: includes/class-explanations.php:694
 msgid "Use NumberFormatter::formatCurrency()"
 msgstr ""
 
-#: includes/class-explanations.php:595
+#: includes/class-explanations.php:696
 msgid "Use ZipArchive"
 msgstr ""
 
-#: includes/class-explanations.php:597
+#: includes/class-explanations.php:698
 msgid "Use an anonymous function"
 msgstr ""
 
-#: includes/class-explanations.php:599
+#: includes/class-explanations.php:700
 msgid "Use call_user_func()"
 msgstr ""
 
-#: includes/class-explanations.php:601
+#: includes/class-explanations.php:702
 msgid "Use call_user_func_array()"
 msgstr ""
 
-#: includes/class-explanations.php:603
+#: includes/class-explanations.php:704
 msgid "Use date() or IntlDateFormatter"
 msgstr ""
 
-#: includes/class-explanations.php:605
+#: includes/class-explanations.php:706
 msgid "Use date_parse_from_format()"
 msgstr ""
 
-#: includes/class-explanations.php:607
+#: includes/class-explanations.php:708
 msgid "Use date_sun_info()"
 msgstr ""
 
-#: includes/class-explanations.php:609
+#: includes/class-explanations.php:710
 msgid "Use datefmt_set_timezone()"
 msgstr ""
 
-#: includes/class-explanations.php:611
+#: includes/class-explanations.php:712
 msgid "Use enchant_dict_add()"
 msgstr ""
 
-#: includes/class-explanations.php:613
+#: includes/class-explanations.php:714
 msgid "Use enchant_dict_is_added()"
 msgstr ""
 
-#: includes/class-explanations.php:615
+#: includes/class-explanations.php:716
 msgid "Use exif_read_data()"
 msgstr ""
 
-#: includes/class-explanations.php:617
+#: includes/class-explanations.php:718
 msgid "Use fgets() or gzgets() with strip_tags()"
 msgstr ""
 
-#: includes/class-explanations.php:619
+#: includes/class-explanations.php:720
 msgid "Use foreach()"
 msgstr ""
 
-#: includes/class-explanations.php:621
+#: includes/class-explanations.php:722
 msgid "Use gmdate() or IntlDateFormatter"
 msgstr ""
 
-#: includes/class-explanations.php:623
+#: includes/class-explanations.php:724
 msgid "Use hash_pbkdf2()"
 msgstr ""
 
-#: includes/class-explanations.php:625
+#: includes/class-explanations.php:726
 msgid "Use htmlspecialchars() or strip_tags() with a validation filter"
 msgstr ""
 
-#: includes/class-explanations.php:627
+#: includes/class-explanations.php:728
 msgid "Use imagewbmp()"
 msgstr ""
 
-#: includes/class-explanations.php:629
+#: includes/class-explanations.php:730
 msgid "Use ini_restore( 'include_path' )"
 msgstr ""
 
-#: includes/class-explanations.php:631
+#: includes/class-explanations.php:732
 msgid "Use is_float()"
 msgstr ""
 
-#: includes/class-explanations.php:633
+#: includes/class-explanations.php:734
 msgid "Use mb_convert_encoding() or iconv()"
 msgstr ""
 
-#: includes/class-explanations.php:635
+#: includes/class-explanations.php:736
 msgid "Use mcrypt_generic_deinit(), or move to openssl or sodium"
 msgstr ""
 
-#: includes/class-explanations.php:637
+#: includes/class-explanations.php:738
 msgid "Use mt_rand() / mt_getrandmax() or random_int()"
 msgstr ""
 
-#: includes/class-explanations.php:639
+#: includes/class-explanations.php:740
 msgid "Use mysqli or PDO"
 msgstr ""
 
-#: includes/class-explanations.php:641
+#: includes/class-explanations.php:742
 msgid "Use mysqli_stmt_execute()"
 msgstr ""
 
-#: includes/class-explanations.php:643
+#: includes/class-explanations.php:744
 msgid "Use nl2br( hebrev( $s ) )"
 msgstr ""
 
-#: includes/class-explanations.php:645
+#: includes/class-explanations.php:746
 msgid "Use openssl or sodium"
 msgstr ""
 
-#: includes/class-explanations.php:647
+#: includes/class-explanations.php:748
 msgid "Use preg_split() or explode()"
 msgstr ""
 
-#: includes/class-explanations.php:649
+#: includes/class-explanations.php:750
 msgid "Use session_id() and session_name()"
 msgstr ""
 
-#: includes/class-explanations.php:651
+#: includes/class-explanations.php:752
 msgid "Use sqlsrv or PDO_SQLSRV"
 msgstr ""
 
-#: includes/class-explanations.php:653
+#: includes/class-explanations.php:754
 msgid "Use stream_set_blocking()"
 msgstr ""
 
-#: includes/class-explanations.php:655
+#: includes/class-explanations.php:756
 msgid "Use stream_set_timeout()"
 msgstr ""
 
-#: includes/class-explanations.php:657
+#: includes/class-explanations.php:758
 msgid "Use the PQTRANS_* values documented for pg_transaction_status()"
 msgstr ""
 
-#: includes/class-explanations.php:659
+#: includes/class-explanations.php:760
 msgid "Use the hash_*() functions"
 msgstr ""
 
-#: includes/class-explanations.php:661
+#: includes/class-explanations.php:762
 msgid "Use the literal format D, d M Y H:i:s \\G\\M\\T"
 msgstr ""
 
-#: includes/class-explanations.php:663
+#: includes/class-explanations.php:764
 msgid "Use the mb_ereg*() / mb_regex_encoding() / mb_split() names"
 msgstr ""
 
-#: includes/class-explanations.php:665
+#: includes/class-explanations.php:766
 msgid "Use the preg_* functions"
 msgstr ""
 
-#: includes/class-explanations.php:667
+#: includes/class-explanations.php:768
+msgid "Use spl_object_id()"
+msgstr ""
+
+#: includes/class-explanations.php:770
+msgid "Use ReflectionExtension::getClassNames()"
+msgstr ""
+
+#: includes/class-explanations.php:772
+msgid "Use is_int()"
+msgstr ""
+
+#: includes/class-explanations.php:774
+msgid "Use floatval()"
+msgstr ""
+
+#: includes/class-explanations.php:776
+msgid "Use Collator::compare()"
+msgstr ""
+
+#: includes/class-explanations.php:778
+msgid "Use a userland phonetic matching library"
+msgstr ""
+
+#: includes/class-explanations.php:780
+msgid "Use mysqli_character_set_name()"
+msgstr ""
+
+#: includes/class-explanations.php:782
+msgid "Use mysqli_prepare()"
+msgstr ""
+
+#: includes/class-explanations.php:784
+msgid "Use the preg_*() functions with the u modifier"
+msgstr ""
+
+#: includes/class-explanations.php:786
+msgid "Use Collator::sort() or Collator::asort()"
+msgstr ""
+
+#: includes/class-explanations.php:788
+msgid "Delete it; the mb_ereg*() functions it describes are deprecated"
+msgstr ""
+
+#: includes/class-explanations.php:790
 msgid "Use the zend.assertions and assert.exception ini settings"
 msgstr ""
 
-#: includes/class-explanations.php:681
+#: includes/class-explanations.php:804
 msgid "Pass a second variable to receive the result, as parse_str( $query, $values )."
 msgstr ""
 
-#: includes/class-explanations.php:684
+#: includes/class-explanations.php:807
 msgid "Call time() when you need the current timestamp."
 msgstr ""
 
-#: includes/class-explanations.php:686
+#: includes/class-explanations.php:809
 msgid "Pass the string to check as the first argument."
 msgstr ""
 
-#: includes/class-explanations.php:689
+#: includes/class-explanations.php:812
 msgid "Pass the object, as get_class( $this ), or use self::class or static::class."
 msgstr ""
 
-#: includes/class-explanations.php:693
+#: includes/class-explanations.php:816
 msgid "Pass the escape argument explicitly: an empty string turns escaping off, a backslash keeps the old behaviour."
 msgstr ""
 
-#: includes/class-explanations.php:695
+#: includes/class-explanations.php:818
 msgid "Pass one object that implements SessionHandlerInterface instead of separate callbacks."
 msgstr ""
 
-#: includes/class-explanations.php:697
+#: includes/class-explanations.php:820
 msgid "Use stream_context_set_options() with an array of options."
 msgstr ""
 
-#: includes/class-explanations.php:699
+#: includes/class-explanations.php:822
 msgid "Pass a single LDAP URI, or use ldap_connect_wallet() for the Oracle wallet arguments."
 msgstr ""
 
-#: includes/class-explanations.php:701
+#: includes/class-explanations.php:824
 msgid "Use ldap_exop_sync() when you need the response data."
 msgstr ""
 
-#: includes/class-explanations.php:703
+#: includes/class-explanations.php:826
 msgid "Call get_defined_functions() without an argument."
 msgstr ""
 
-#: includes/class-explanations.php:705
+#: includes/class-explanations.php:828
+msgid "Remove the third argument: constants are always case-sensitive."
+msgstr ""
+
+#: includes/class-explanations.php:830
 msgid "Change the call to match the function's current signature in the PHP manual."
 msgstr ""
 
-#: includes/class-scan-job.php:519
+#: includes/class-review-prompt.php:130
+msgid "Is Dragon Upgrade Breakage Forecast for PHP earning its keep?"
+msgstr ""
+
+#: includes/class-review-prompt.php:131
+msgid "A short review on WordPress.org helps other people find it. It takes about a minute, and we read every one."
+msgstr ""
+
+#: includes/class-review-prompt.php:134
+msgid "Leave a review"
+msgstr ""
+
+#: includes/class-review-prompt.php:135
+msgid "Maybe later"
+msgstr ""
+
+#: includes/class-review-prompt.php:136
+msgid "No thanks"
+msgstr ""
+
+#: includes/class-scan-job.php:535
 msgid "Choose a PHP version to check from between 7.0 and 8.5."
 msgstr ""
 
-#: includes/class-scan-job.php:525
+#: includes/class-scan-job.php:541
 msgid "A scan is already in progress."
 msgstr ""
 
-#: includes/class-scan-job.php:540
+#: includes/class-scan-job.php:556
 msgid "The findings table could not be created, so no scan can run."
 msgstr ""
 
-#: includes/class-scan-job.php:550
+#: includes/class-scan-job.php:567
 msgid "No plugins or themes were found to scan."
 msgstr ""
 
-#: includes/class-scan-job.php:554
+#: includes/class-scan-job.php:571
 msgid "The findings of the last scan could not be cleared, so no scan can run."
 msgstr ""
 
-#: includes/class-scan-job.php:560
+#: includes/class-scan-job.php:577
 msgid "The scan could not be saved."
 msgstr ""
 
 #. translators: 1: PHP version when the scan started, 2: PHP version now.
-#: includes/class-scan-job.php:626
+#: includes/class-scan-job.php:643
 msgid "The site changed from PHP %1$s to PHP %2$s during the scan. Start a new scan."
 msgstr ""
 
-#: includes/class-scan-job.php:653
+#: includes/class-scan-job.php:670
 msgid "The scan progress could not be saved."
 msgstr ""
 
-#: includes/class-scan-job.php:709
-#: includes/class-scan-job.php:1572
+#: includes/class-scan-job.php:737
+#: includes/class-scan-job.php:1600
 msgid "Findings could not be removed from the database, so the scan stopped."
 msgstr ""
 
-#: includes/class-scan-job.php:738
-#: includes/class-scan-job.php:1648
+#: includes/class-scan-job.php:766
+#: includes/class-scan-job.php:1676
 msgid "The scan progress could not be saved, so the scan stopped."
 msgstr ""
 
-#: includes/class-scan-job.php:792
-#: includes/class-scan-job.php:797
-#: includes/class-scan-job.php:1195
-#: includes/class-scan-job.php:1641
+#: includes/class-scan-job.php:820
+#: includes/class-scan-job.php:825
+#: includes/class-scan-job.php:1223
+#: includes/class-scan-job.php:1669
 msgid "Findings could not be written to the database, so the scan stopped."
 msgstr ""
 
-#: includes/class-scan-job.php:859
+#: includes/class-scan-job.php:887
 msgid "A WP-CLI scan cannot be paused here. Cancel it, or let it finish."
 msgstr ""
 
-#: includes/class-scan-job.php:1141
+#: includes/class-scan-job.php:1169
 msgid "Another request kept the scan locked, so the scan stopped."
 msgstr ""
 
-#: includes/class-scan-job.php:1787
+#: includes/class-scan-job.php:1815
 msgid "The scan is busy saving its progress. Try again in a moment."
 msgstr ""
 
@@ -1531,38 +1693,46 @@ msgstr ""
 msgid "Ready for PHP %s"
 msgstr ""
 
-#: includes/class-verdicts.php:344
+#: includes/class-verdicts.php:351
 msgid "Not everything was checked"
 msgstr ""
 
-#: includes/class-verdicts.php:350
+#: includes/class-verdicts.php:357
 msgid "Deprecations"
 msgstr ""
 
-#: includes/class-verdicts.php:352
+#: includes/class-verdicts.php:359
 msgid "Ready"
 msgstr ""
 
-#: includes/class-verdicts.php:354
+#: includes/class-verdicts.php:361
 msgid "No problems found, some files not checked"
 msgstr ""
 
-#: includes/class-verdicts.php:356
+#: includes/class-verdicts.php:363
 msgid "Deprecations, some files not checked"
 msgstr ""
 
-#: includes/class-verdicts.php:358
+#: includes/class-verdicts.php:365
 msgid "Not finished"
 msgstr ""
 
-#: includes/class-verdicts.php:391
+#: includes/class-verdicts.php:398
 msgid "An update is available: update, then scan again"
 msgstr ""
 
-#: includes/class-verdicts.php:393
+#: includes/class-verdicts.php:400
+msgid "Its update needs the newer PHP: update right after you switch, then scan again"
+msgstr ""
+
+#: includes/class-verdicts.php:402
+msgid "The update needs a newer PHP than this site runs: contact the author with the findings below"
+msgstr ""
+
+#: includes/class-verdicts.php:404
 msgid "Not from WordPress.org: ask whoever maintains it"
 msgstr ""
 
-#: includes/class-verdicts.php:395
+#: includes/class-verdicts.php:406
 msgid "Contact the author with the findings below"
 msgstr ""

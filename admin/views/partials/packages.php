@@ -114,7 +114,14 @@ $dragonphpcompatibilitychecker_tables      = array(
 						</td>
 						<td>
 							<?php
-							if ( true === ( $dragonphpcompatibilitychecker_pkg['update_available'] ?? null ) && '' !== (string) ( $dragonphpcompatibilitychecker_pkg['new_version'] ?? '' ) ) {
+							if ( '' !== (string) ( $dragonphpcompatibilitychecker_pkg['update_requires_php'] ?? '' ) && '' !== (string) ( $dragonphpcompatibilitychecker_pkg['new_version'] ?? '' ) ) {
+								// Core lists the update but will not install it on this PHP.
+								/* translators: 1: version number of the update, 2: PHP version it needs, for example 8.3. */
+								echo esc_html( sprintf( __( 'Version %1$s needs PHP %2$s', 'dragon-upgrade-breakage-forecast-for-php' ), (string) $dragonphpcompatibilitychecker_pkg['new_version'], (string) $dragonphpcompatibilitychecker_pkg['update_requires_php'] ) );
+							} elseif ( '' !== (string) ( $dragonphpcompatibilitychecker_pkg['update_requires_php'] ?? '' ) ) {
+								/* translators: %s: PHP version the update needs, for example 8.3. */
+								echo esc_html( sprintf( __( 'Needs PHP %s', 'dragon-upgrade-breakage-forecast-for-php' ), (string) $dragonphpcompatibilitychecker_pkg['update_requires_php'] ) );
+							} elseif ( true === ( $dragonphpcompatibilitychecker_pkg['update_available'] ?? null ) && '' !== (string) ( $dragonphpcompatibilitychecker_pkg['new_version'] ?? '' ) ) {
 								/* translators: %s: version number of the available update. */
 								echo esc_html( sprintf( __( 'Version %s available', 'dragon-upgrade-breakage-forecast-for-php' ), (string) $dragonphpcompatibilitychecker_pkg['new_version'] ) );
 							} elseif ( true === ( $dragonphpcompatibilitychecker_pkg['update_available'] ?? null ) ) {

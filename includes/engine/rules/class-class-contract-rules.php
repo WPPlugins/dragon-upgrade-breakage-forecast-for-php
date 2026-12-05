@@ -254,10 +254,11 @@ final class Return_Type_Will_Change_Rule extends Class_Contract_Rule {
 		$this->track( $tracker, $ctx );
 		$table    = Rule_Tables::interface_methods();
 		$internal = Rule_Tables::tentative_return_methods();
+		$versions = Rule_Tables::tentative_return_versions();
 		$bound    = array();
 		$tracker->on(
 			'class_end',
-			function ( array $record, int $index ) use ( $ctx, $tracker, $table, $internal, &$bound ): void {
+			function ( array $record, int $index ) use ( $ctx, $tracker, $table, $internal, $versions, &$bound ): void {
 				$frame = $this->end_frame();
 				$early = self::early_bound( $tracker, $record, $internal, $bound );
 				if ( $early ) {
@@ -290,8 +291,9 @@ final class Return_Type_Will_Change_Rule extends Class_Contract_Rule {
 					if ( ! isset( $record['methods'][ $method ] ) ) {
 						continue;
 					}
-					$m = $record['methods'][ $method ];
-					if ( null !== $m['return_type'] || self::has_attribute( $ctx, $m['attributes'], 'returntypewillchange' ) ) {
+					$m       = $record['methods'][ $method ];
+					$version = $versions[ strtolower( $prototype ) ] ?? '8.1';
+					if ( null !== $m['return_type'] || ! $ctx->applies( $version ) || self::has_attribute( $ctx, $m['attributes'], 'returntypewillchange' ) ) {
 						continue;
 					}
 					if ( ! $early && $ctx->is_guarded( $index, array() ) ) {
@@ -299,7 +301,7 @@ final class Return_Type_Will_Change_Rule extends Class_Contract_Rule {
 					}
 					$written = isset( $frame['methods'][ $method ] ) ? $frame['methods'][ $method ] : $method;
 					$detail  = $frame['display'] . '::' . $written . ( '' === $prototype ? '' : ' overrides ' . $prototype );
-					$ctx->report( 'return_type_will_change', '8.1', 'deprecated', (int) $m['line'], $detail, $frame['symbol'] . '::' . $method );
+					$ctx->report( 'return_type_will_change', $version, 'deprecated', (int) $m['line'], $detail, $frame['symbol'] . '::' . $method );
 				}
 			}
 		);
@@ -421,6 +423,90 @@ final class Serializable_Without_Magic_Rule extends Class_Contract_Rule {
 					return;
 				}
 				$ctx->report( 'serializable_without_magic', '8.1', 'deprecated', (int) $record['line'], $frame['display'], $frame['symbol'] );
+			}
+		);
+	}
+}
+
+/**
+ * A class implementing SessionHandlerInterface without create_sid() or
+ * validateId(): PHP 8.6 warns once per missing method, for abstract classes
+ * too, and for every class of a chain whose classes lack it
+ * (https://wiki.php.net/rfc/deprecations_php_8_6#deprecate_passing_a_sessionhandler_object_to_session_set_save_handler_which_does_not_contain_the_create_sid_and_validateid).
+ * Only a class that implements the interface itself, or extends package
+ * classes that do, counts: a chain reaching a class the package does not
+ * declare (SessionHandler has both methods since 8.6) is skipped, and so is
+ * an interface the package derives from SessionHandlerInterface, and a
+ * chain with a trait (it may bring the methods). SessionIdInterface in the
+ * chain supplies create_sid() and SessionUpdateTimestampHandlerInterface
+ * validateId(), as PHP counts them; a package interface declaring them does
+ * not (proven on php:8.6). PHP raises
+ * it when the class is declared, so a guard around the declaration applies.
+ */
+final class Session_Handler_Methods_Rule extends Class_Contract_Rule {
+	/**
+	 * Methods PHP 8.6 expects, lowercase => as PHP names them.
+	 */
+	const METHODS = array(
+		'create_sid' => 'create_sid',
+		'validateid' => 'validateId',
+	);
+
+	/**
+	 * Stable rule id.
+	 *
+	 * @return string
+	 */
+	public function id(): string {
+		return 'session_handler_methods';
+	}
+
+	/**
+	 * Registers the listeners.
+	 *
+	 * @param Scope_Tracker $tracker Tracker to listen on.
+	 * @param Context       $ctx     Reporting context.
+	 * @return void
+	 */
+	public function subscribe( Scope_Tracker $tracker, Context $ctx ): void {
+		$this->track( $tracker, $ctx );
+		$tracker->on(
+			'class_end',
+			function ( array $record, int $index ) use ( $ctx ): void {
+				$frame = $this->end_frame();
+				if ( 'class' !== $record['kind'] || ! $ctx->applies( '8.6' ) ) {
+					return;
+				}
+				$ancestors = self::ancestors( $ctx, $record );
+				if ( null === $ancestors ) {
+					return;
+				}
+				$chain      = array_merge( array( $record ), $ancestors );
+				$implements = false;
+				foreach ( $chain as $class ) {
+					if ( ! empty( $class['traits'] ) ) {
+						// A trait may bring the methods.
+						return;
+					}
+					$implements = $implements || in_array( 'sessionhandlerinterface', (array) $class['interfaces'], true );
+				}
+				if ( ! $implements || $ctx->is_guarded( $index, array() ) ) {
+					return;
+				}
+				// PHP's own interfaces that declare one of the methods count as supplying it.
+				$suppliers = array(
+					'create_sid' => 'sessionidinterface',
+					'validateid' => 'sessionupdatetimestamphandlerinterface',
+				);
+				foreach ( self::METHODS as $lc => $method ) {
+					$found = false;
+					foreach ( $chain as $class ) {
+						$found = $found || isset( $class['methods'][ $lc ] ) || in_array( $suppliers[ $lc ], (array) $class['interfaces'], true );
+					}
+					if ( ! $found ) {
+						$ctx->report( 'session_handler_methods', '8.6', 'deprecated', (int) $record['line'], $frame['display'] . '::' . $method, $frame['symbol'] . '::' . $lc );
+					}
+				}
 			}
 		);
 	}

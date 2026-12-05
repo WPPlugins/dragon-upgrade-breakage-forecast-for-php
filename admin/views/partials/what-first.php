@@ -55,6 +55,11 @@ if ( array() === $dragonphpcompatibilitychecker_first_active && array() === $dra
 						/* translators: %s: version number of the available update. */
 						echo esc_html( sprintf( __( '(version %s)', 'dragon-upgrade-breakage-forecast-for-php' ), $dragonphpcompatibilitychecker_new ) );
 						?>
+					<?php elseif ( in_array( $dragonphpcompatibilitychecker_step, array( 'update_needs_php', 'update_after_switch' ), true ) && '' !== $dragonphpcompatibilitychecker_new ) : ?>
+						<?php
+						/* translators: 1: version number of the update, 2: PHP version it needs, for example 8.3. */
+						echo esc_html( sprintf( __( '(version %1$s needs PHP %2$s)', 'dragon-upgrade-breakage-forecast-for-php' ), $dragonphpcompatibilitychecker_new, (string) ( $dragonphpcompatibilitychecker_pkg['update_requires_php'] ?? '' ) ) );
+						?>
 					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>

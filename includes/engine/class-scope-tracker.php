@@ -72,6 +72,10 @@ defined( 'ABSPATH' ) || exit;
  *   use list, and array access. Array literals and grouping parentheses
  *   are transparent. The call stack ($calls) is pushed at the call or the
  *   blocker's '(' and popped when the walk passes its matching closer.
+ * - import( kind, alias ) for each name a use statement at the file or
+ *   namespace level imports (group uses included): kind is class, function
+ *   or const, alias the name the import declares as written (the 'as'
+ *   name, else the last segment). Fired at the imported name.
  * - case_label( terminator, keyword, start ) at the ':' or ';' ending a
  *   case label of a switch, before the case block is pushed;
  *   default_label( same ) for a default label. start is the keyword index.
@@ -1604,17 +1608,21 @@ final class Scope_Tracker {
 						++$k;
 						continue;
 					}
+					$at = $k;
 					++$k;
 					$alias = $this->read_alias( $k, $item->text );
 					$this->resolver->add_use( '' === $item_kind ? 'class' : $item_kind, $prefix . '\\' . $item->text, $alias );
+					$this->fire_import( '' === $item_kind ? 'class' : $item_kind, $alias, $at );
 					if ( $k < $close && $this->tokens[ $k ]->is( ',' ) ) {
 						++$k;
 					}
 				}
 				$j = $close + 1;
 			} else {
+				$at    = $j - 1;
 				$alias = $this->read_alias( $j, $prefix );
 				$this->resolver->add_use( '' === $kind ? 'class' : $kind, $prefix, $alias );
+				$this->fire_import( '' === $kind ? 'class' : $kind, $alias, $at );
 			}
 			$comma = $this->at( $j );
 			if ( null === $comma || ! $comma->is( ',' ) ) {
@@ -1625,6 +1633,25 @@ final class Scope_Tracker {
 		if ( $j - 1 > $i ) {
 			$this->quiet[ $i + 1 ] = $j - 1;
 		}
+	}
+
+	/**
+	 * Fire import for one imported name.
+	 *
+	 * @param string $kind  class, function or const.
+	 * @param string $alias Name the import declares, as written (explicit or implied).
+	 * @param int    $at    Index of the imported name.
+	 * @return void
+	 */
+	private function fire_import( string $kind, string $alias, int $at ): void {
+		$this->fire(
+			'import',
+			array(
+				'kind'  => $kind,
+				'alias' => $alias,
+			),
+			$at
+		);
 	}
 
 	/**
@@ -2014,12 +2041,14 @@ final class Scope_Tracker {
 			}
 			$type     = '';
 			$nullable = false;
+			$by_ref   = false;
 			for ( ; $j <= $e; $j++ ) {
 				$u = $this->tokens[ $j ];
 				if ( T_VARIABLE === $u->id || T_ELLIPSIS === $u->id ) {
 					break;
 				}
 				if ( '&' === $u->text && $j + 1 <= $e && ( T_VARIABLE === $this->tokens[ $j + 1 ]->id || T_ELLIPSIS === $this->tokens[ $j + 1 ]->id ) ) {
+					$by_ref = true;
 					++$j;
 					break;
 				}
@@ -2057,6 +2086,7 @@ final class Scope_Tracker {
 				'line'     => $var->line,
 				'variadic' => $variadic,
 				'promoted' => $is_ctor && $modified,
+				'by_ref'   => $by_ref,
 			);
 		}
 		return $params;

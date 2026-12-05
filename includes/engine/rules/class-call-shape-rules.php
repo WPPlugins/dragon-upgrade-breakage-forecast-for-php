@@ -1,7 +1,8 @@
-<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName, Generic.Files.OneObjectStructurePerFile.MultipleFound -- four small related rules share one file.
+<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName, Generic.Files.OneObjectStructurePerFile.MultipleFound -- five small related rules share one file.
 /**
  * Call-shape rules: unparenthesized nested ternaries, non-static methods
- * called statically, relative callable strings and E_USER_ERROR.
+ * called statically, relative callable strings, E_USER_ERROR and is_a()
+ * with a class name string.
  *
  * @package DragonPhpCompatibilityChecker
  */
@@ -795,6 +796,151 @@ final class Trigger_Error_User_Error_Rule implements Rule {
 				$ctx->report( 'trigger_error_user_error', '8.4', 'deprecated', $ctx->stream()->at( $index )->line, $name, '' );
 			}
 		);
+	}
+
+	/**
+	 * The global function name a call resolves to, or '' when it is not one.
+	 *
+	 * @param string  $name Name as written.
+	 * @param Context $ctx  Context.
+	 * @return string
+	 */
+	private function candidate( string $name, Context $ctx ): string {
+		$r = $ctx->resolver()->resolve_function( $name );
+		if ( $r['certain'] ) {
+			if ( false !== strpos( $r['fqn'], '\\' ) ) {
+				return '';
+			}
+			$candidate = $r['fqn'];
+		} else {
+			if ( $ctx->index()->has_function( $r['fqn'] ) ) {
+				return '';
+			}
+			$candidate = $r['global'];
+		}
+		return $ctx->index()->has_function( $candidate ) ? '' : $candidate;
+	}
+}
+
+/**
+ * Reports is_a() and is_subclass_of() called with a class name string as the
+ * first argument while $allow_string is false: deprecated in PHP 8.6
+ * (https://wiki.php.net/rfc/deprecations_php_8_6#deprecate_is_a_with_string_when_allow_string_is_false).
+ * Only a string literal or Name::class counts as a string, so a variable
+ * holding a class name is not reported. is_a() defaults $allow_string to
+ * false, is_subclass_of() to true, so is_subclass_of() is reported only with
+ * a literal false. A runtime deprecation, so guards apply.
+ */
+final class Is_A_String_Rule implements Rule {
+	/**
+	 * Default of $allow_string per function.
+	 */
+	const DEFAULTS = array(
+		'is_a'           => false,
+		'is_subclass_of' => true,
+	);
+
+	/**
+	 * Stable rule id.
+	 *
+	 * @return string
+	 */
+	public function id(): string {
+		return 'is_a_string';
+	}
+
+	/**
+	 * Registers the call listener.
+	 *
+	 * @param Scope_Tracker $tracker Tracker to listen on.
+	 * @param Context       $ctx     Reporting context.
+	 * @return void
+	 */
+	public function subscribe( Scope_Tracker $tracker, Context $ctx ): void {
+		$tracker->on(
+			'call',
+			function ( array $d, int $index ) use ( $ctx ): void {
+				$lc = ltrim( $d['lc'], '\\' );
+				if ( ! isset( self::DEFAULTS[ $lc ] ) || ! $ctx->applies( '8.6' ) || ! empty( $d['args']['unpack'] ) ) {
+					return;
+				}
+				$name = $this->candidate( $d['name'], $ctx );
+				if ( $lc !== $name ) {
+					return;
+				}
+				$args   = $d['args'];
+				$stream = $ctx->stream();
+				$object = self::arg( $args, 'object_or_class', 0 );
+				if ( null === $object || ! self::is_class_string( $stream, $object ) ) {
+					return;
+				}
+				$allow = self::arg( $args, 'allow_string', 2 );
+				if ( null === $allow ? self::DEFAULTS[ $lc ] : ! self::is_false( $stream, $allow ) ) {
+					return;
+				}
+				if ( $ctx->is_guarded( $index, array() ) ) {
+					return;
+				}
+				$ctx->report( 'is_a_string', '8.6', 'deprecated', $stream->at( $index )->line, $name, '' );
+			}
+		);
+	}
+
+	/**
+	 * Token range of an argument passed by position or by name, without the label.
+	 *
+	 * @param array  $args     Call arguments.
+	 * @param string $named    Parameter name.
+	 * @param int    $position Position.
+	 * @return int[]|null
+	 */
+	private static function arg( array $args, string $named, int $position ): ?array {
+		if ( isset( $args['named'][ $named ] ) ) {
+			$range = $args['ranges'][ $args['named'][ $named ] ] ?? null;
+			return null === $range ? null : array( $range[0] + 2, $range[1] );
+		}
+		if ( ! isset( $args['ranges'][ $position ] ) ) {
+			return null;
+		}
+		foreach ( $args['named'] as $at ) {
+			if ( $at <= $position ) {
+				// A named argument before this position: the positional reading is unsure.
+				return null;
+			}
+		}
+		return $args['ranges'][ $position ];
+	}
+
+	/**
+	 * Whether the range is a plain string literal or Name::class.
+	 *
+	 * @param Token_Stream $stream Stream.
+	 * @param int[]        $range  Range.
+	 * @return bool
+	 */
+	private static function is_class_string( Token_Stream $stream, array $range ): bool {
+		$first = $stream->at( $range[0] );
+		if ( null === $first ) {
+			return false;
+		}
+		if ( $range[0] === $range[1] ) {
+			return T_CONSTANT_ENCAPSED_STRING === $first->id;
+		}
+		$colons = $stream->at( $range[0] + 1 );
+		$class  = $stream->at( $range[0] + 2 );
+		return $range[1] === $range[0] + 2 && ( $first->is_name() || T_STATIC === $first->id ) && null !== $colons && T_DOUBLE_COLON === $colons->id && null !== $class && T_CLASS === $class->id;
+	}
+
+	/**
+	 * Whether the range is the literal false.
+	 *
+	 * @param Token_Stream $stream Stream.
+	 * @param int[]        $range  Range.
+	 * @return bool
+	 */
+	private static function is_false( Token_Stream $stream, array $range ): bool {
+		$t = $stream->at( $range[0] );
+		return $range[0] === $range[1] && null !== $t && $t->is_name() && 'false' === strtolower( ltrim( $t->text, '\\' ) );
 	}
 
 	/**

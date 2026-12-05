@@ -1,14 +1,14 @@
-=== Dragon Upgrade Breakage Forecast for PHP ===
+=== Dragon Upgrade Breakage Forecast for PHP - Deprecated Code & Fatal Error Report ===
 Contributors: dragoncoreltd
-Tags: php compatibility, php 8, php upgrade, deprecated, php version
+Tags: php compatibility, php upgrade, php 8.6, php 8.5, deprecated
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Check your plugins and themes for code that breaks on PHP 8.1 to 8.5 before you upgrade. Precise, local, no account.
+PHP 8.2 stops getting security fixes on 31 December 2026. See which plugins and themes break on PHP 8.3 to 8.6 before you switch. Local.
 
 == Description ==
 
@@ -18,12 +18,12 @@ Pick the PHP version you plan to move to, press Start scan, and the checker read
 
 * **One verdict for your site:** "Ready for PHP 8.4", "Ready for PHP 8.4, with deprecation notices to clean up", or "Not ready for PHP 8.4". When a file or a plugin could not be checked, or a scan did not finish, it says so instead of "Ready".
 * **One verdict for each plugin and theme,** worst first, with how many problems will break it and how many are only deprecation notices.
-* **What to do first:** the active plugins and themes that will break, each with its next step. "An update is available: update, then scan again", "Not from WordPress.org: ask whoever maintains it", or "Contact the author with the findings below".
+* **What to do first:** the active plugins and themes that will break, each with its next step. "An update is available: update, then scan again", "Not from WordPress.org: ask whoever maintains it", or "Contact the author with the findings below". An update that needs a newer PHP than your site runs is not offered as available: the plugin's row says which PHP it needs ("Version 6.2.6 needs PHP 8.3"), just as WordPress will not install it until you switch. When the PHP you check for is new enough for it, the next step is to update right after you switch.
 * **The detail behind every finding:** the file and line, a plain-words explanation, the message PHP itself prints, a suggested fix and a link to the PHP manual.
 
 Inactive plugins and themes are scanned too, but listed apart and left out of the site verdict, so an old plugin you never use does not hold you back.
 
-It checks for PHP 8.1, 8.2, 8.3, 8.4 and 8.5, and on a site that runs PHP 7.4 it includes the PHP 8.0 changes as well.
+It checks for PHP 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6, and on a site that runs PHP 7.4 it includes the PHP 8.0 changes as well.
 
 = What it checks =
 
@@ -51,6 +51,7 @@ It checks for PHP 8.1, 8.2, 8.3, 8.4 and 8.5, and on a site that runs PHP 7.4 it
 * `trigger_error()` with `E_USER_ERROR`, and a class named `_` (PHP 8.4).
 * A required parameter after an optional one.
 * The backtick shell operator, long cast names such as `(integer)`, `case X;` with a semicolon, the `$http_response_header` variable and `null` as an array key (PHP 8.5).
+* For PHP 8.6: `spl_object_hash()`, `is_integer()`, `is_long()`, `is_double()`, `doubleval()`, `strcoll()`, `metaphone()` and the `mb_ereg*()` functions; `SORT_LOCALE_STRING`; a third argument to `define()`; `return` inside a `finally` block; a constructor or destructor that returns a value or uses `yield`; names PHP now reserves (`let` and `is` for classes, functions, constants and imports, such as the `Is` class bundled copies of the Guzzle library declare, `_` for constants, `readonly` for functions and `namespace` for class constants); `is_a()` with a class name string; `__debugInfo()` declared to return null; and session handlers without `create_sid()` and `validateId()`.
 
 = How it stays precise =
 
@@ -59,15 +60,15 @@ A checker that cries wolf is worse than none, so this one is built to report onl
 * **It reads code with PHP's own tokenizer.** No bundled parser, no `exec()`, no outside service. It never runs the code it reads.
 * **It understands the code around a call.** A method, a static call or a function a plugin declares in its own namespace is not mistaken for a removed PHP function, and a plugin that ships its own copy of a removed function is not flagged for calling it.
 * **It skips code that only runs on older PHP,** such as a branch behind a PHP version check, or a removed function behind a `function_exists()` check. Problems PHP reports while it compiles the file are the exception: PHP reports them whether the line runs or not, so the checker does too.
-* **Every rule was reproduced on real PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4 and 8.5.** Each one has test files that were run on those PHP versions, and where PHP prints a message, the message you see is the one it printed. A few entries for extensions the test images do not include follow the PHP manual instead (LDAP, ODBC, Enchant, PostgreSQL, mhash and XML-RPC), or PHP 8.5's own reflection data (the MySQL and PostgreSQL PDO driver constants).
-* **It was tested on real plugins.** 1,835 findings in 803 PHP files of the 120 most-installed WordPress.org plugins and themes (PHP 7.4 to 8.5), every one checked by hand.
+* **Every rule was reproduced on real PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6.** Each one has test files that were run on those PHP versions, and where PHP prints a message, the message you see is the one it printed. A few entries for extensions the test images do not include follow the PHP manual instead (LDAP, ODBC, Enchant, PostgreSQL, mhash and XML-RPC), or PHP 8.5's own reflection data (the MySQL and PostgreSQL PDO driver constants).
+* **It was tested on real plugins.** 2,013 findings in 916 PHP files of the 120 most-installed WordPress.org plugins and themes (PHP 7.4 to 8.6), every one checked by hand.
 
 = What it cannot see =
 
 It reads code and never runs it, so some changes are out of its reach:
 
 * Changes that depend on the values at run time: passing `null` to a built-in function parameter that does not accept it, losing precision when a float becomes an integer, or comparing a string with a number.
-* Deprecated methods on objects, such as `ReflectionProperty::setAccessible()`, because the checker cannot always tell which class an object belongs to.
+* Deprecated methods on objects, such as `ReflectionProperty::setAccessible()` or `ArrayIterator::asort()`, because the checker cannot always tell which class an object belongs to.
 * Deprecated argument values, such as the `HTML-ENTITIES` encoding name passed to `mb_convert_encoding()`.
 * A `foreach` over `$GLOBALS` by reference, which PHP 8.1 changed without any notice or error.
 
@@ -141,7 +142,7 @@ Yes. On a multisite network only network administrators can run a scan, because 
 
 = How is this different from other PHP compatibility tools? =
 
-It covers PHP 8.1, 8.2, 8.3, 8.4 and 8.5, plus PHP 8.0 for sites on 7.4. It runs on your own server with PHP's own tokenizer, sends nothing to any outside service, and has no remote queue to wait for: you watch it work through your plugins step by step, and you can pause and resume it. Each finding comes with PHP's own message and a suggested fix.
+It covers PHP 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6, plus PHP 8.0 for sites on 7.4. It runs on your own server with PHP's own tokenizer, sends nothing to any outside service, and has no remote queue to wait for: you watch it work through your plugins step by step, and you can pause and resume it. Each finding comes with PHP's own message and a suggested fix.
 
 = Why does it say "Nothing found that will break" instead of "Ready"? =
 
@@ -150,6 +151,14 @@ Because some files could not be checked, for example a file over 1 MB, a file th
 = Is it safe to run on a live site? =
 
 Yes. It reads files and stores the result; it changes nothing on the site. A scan works in steps of a few seconds each while the screen is open, and you can pause it at any time.
+
+= My host says PHP 8.2 is ending. What should I do? =
+
+PHP 8.2 stops getting security fixes on 31 December 2026 ([PHP supported versions](https://www.php.net/supported-versions.php)), and hosts move sites to a newer version around then. Pick the version your host offers, run a scan, and deal with the active plugins and themes that will break before you switch.
+
+= Why do some plugins stop updating on an older PHP version? =
+
+A plugin can declare the PHP version it needs, and WordPress does not install an update that needs a newer PHP than your site runs. Contact Form 7, with 10+ million active installations, needs PHP 8.3 since version 6.2 (October 2026): on PHP 8.2 or older it can update no further than 6.1.7 ([Contact Form 7](https://wordpress.org/plugins/contact-form-7/)). WooCommerce 11.6, planned for February 2027, will need PHP 8.1 ([WooCommerce developer blog](https://developer.woocommerce.com/2026/09/29/php-8-1-requirement/)). Moving to a newer PHP keeps these updates coming; a scan first tells you what else on the site has to change.
 
 = Does it scan inactive plugins? =
 
@@ -164,9 +173,19 @@ It is kept, in case you reinstall. To remove the findings table and every settin
 1. The site verdict after a scan: ready for PHP 8.5, with deprecation notices to clean up.
 2. Every plugin and theme with its own verdict, what will break, what is deprecated, the files checked and whether an update is available.
 3. A plugin opened to its findings: PHP's message, the explanation, the fix and each file and line.
-4. A scan in progress, with pause, resume and cancel.
+4. A scan in progress, with pause and cancel.
+
+== Credits ==
+
+The WordPress.org listing icon is drawn with glyphs from Lucide (https://lucide.dev), ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (https://feathericons.com, MIT License). All other copyright (c) for Lucide are held by Lucide Contributors 2022. The plugin itself does not include these icons.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: checks for PHP 8.6, with every new rule reproduced on real PHP 8.6.
+* Fix: the Update column no longer offers an update the site cannot install. When an update needs a newer PHP than the site runs, it says so ("Version 6.2.6 needs PHP 8.3"), and What to do first no longer tells you to update.
+* Fix: on PHP 8.2 to 8.6 targets, the message for a method that overrides a built-in class's method now shows the declaration that PHP version prints.
+* New: a few days after its first finished scan, or after three scans, the plugin's own screen asks for a WordPress.org review. "No thanks" or "Leave a review" hides it for good, "Maybe later" for a month, and it never shows anywhere else.
 
 = 1.0.1 =
 * Changes requested in the WordPress.org plugin review.

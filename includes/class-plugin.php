@@ -45,6 +45,9 @@ final class Plugin {
 
 		add_filter( 'site_status_tests', array( __NAMESPACE__ . '\Site_Health', 'register' ) );
 
+		// Outside is_admin(): a scan run from WP-CLI fires scan_finished too.
+		( new Review_Prompt() )->init_hooks();
+
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'upgrade-breakage-forecast-for-php', __NAMESPACE__ . '\CLI' );
 		}

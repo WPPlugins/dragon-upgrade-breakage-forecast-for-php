@@ -131,6 +131,18 @@ final class Explanations {
 				return __( 'E_USER_ERROR passed to trigger_error()', 'dragon-upgrade-breakage-forecast-for-php' );
 			case 'underscore_class':
 				return __( 'Class named "_"', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'finally_return':
+				return __( 'return inside a finally block', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'constructor_return':
+				return __( 'Constructor or destructor that returns a value', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'deprecated_name':
+				return __( 'Name PHP now reserves', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'debuginfo_nullable':
+				return __( '__debugInfo() declared to return null', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'is_a_string':
+				return __( 'is_a() with a class name string', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'session_handler_methods':
+				return __( 'Session handler without create_sid() or validateId()', 'dragon-upgrade-breakage-forecast-for-php' );
 		}
 		return __( 'PHP compatibility issue', 'dragon-upgrade-breakage-forecast-for-php' );
 	}
@@ -142,9 +154,12 @@ final class Explanations {
 	 *
 	 * @param string $rule   Finding id.
 	 * @param string $detail Finding detail.
+	 * @param string $target PHP version whose wording the values are for
+	 *                       (a tentative return declaration changed between
+	 *                       versions); empty for PHP 8.1's.
 	 * @return array{0:string,1:string[]} Variant key ('' for the rule default) and placeholder values.
 	 */
-	public static function message_parts( string $rule, string $detail ): array {
+	public static function message_parts( string $rule, string $detail, string $target = '' ): array {
 		$lc = strtolower( trim( $detail ) );
 		switch ( $rule ) {
 			case 'removed_function':
@@ -196,7 +211,7 @@ final class Explanations {
 			case 'return_type_will_change':
 				// A method of an internal parent class: PHP names that parent method with its declaration.
 				if ( preg_match( '/^(\S+) overrides ([A-Za-z_][A-Za-z0-9_]*::[A-Za-z_][A-Za-z0-9_]*)$/D', trim( $detail ), $m ) ) {
-					$declarations = Rule_Tables::tentative_return_declarations();
+					$declarations = Rule_Tables::tentative_return_declarations_for( $target );
 					$key          = strtolower( $m[2] );
 					return array( 'extends', isset( $declarations[ $key ] ) ? array( $m[1], $declarations[ $key ] ) : array( $m[1] ) );
 				}
@@ -204,6 +219,56 @@ final class Explanations {
 				return array( false === $colon ? $lc : substr( $lc, $colon + 2 ), array( $detail ) );
 			case 'nested_ternary':
 				return array( self::ternary_shape( $detail ), array() );
+			case 'is_a_string':
+				return array( $lc, array( $lc ) );
+			case 'constructor_return':
+				// The detail names the method, then the return statement or the word yield.
+				if ( preg_match( '/::__(construct|destruct): (.*)$/Dis', $detail, $m ) ) {
+					return array( strtolower( $m[1] ) . ( 'yield' === $m[2] ? '_generator' : '' ), array() );
+				}
+				return array( '', array() );
+			case 'debuginfo_nullable':
+			case 'session_handler_methods':
+				// "Ns\K::__debugInfo", "Ns\K::create_sid": PHP names the class.
+				$colon = strrpos( trim( $detail ), '::' );
+				if ( false === $colon ) {
+					return array( '', array( $detail ) );
+				}
+				return array( 'session_handler_methods' === $rule ? strtolower( substr( trim( $detail ), $colon + 2 ) ) : '', array( substr( trim( $detail ), 0, $colon ) ) );
+			case 'deprecated_name':
+				return self::deprecated_name_parts( trim( $detail ) );
+		}
+		return array( '', array() );
+	}
+
+	/**
+	 * Message variant and placeholder values of a deprecated_name finding.
+	 * PHP prints a declared class, constant and alias name in lowercase, a
+	 * function and an imported name as written.
+	 *
+	 * @param string $detail Finding detail, as Deprecated_Name_Rule writes it.
+	 * @return array{0:string,1:string[]}
+	 */
+	private static function deprecated_name_parts( string $detail ): array {
+		if ( preg_match( '/^(const|case) namespace in (class|interface|trait|enum) /', $detail, $m ) ) {
+			return array( 'namespace_' . $m[2], array() );
+		}
+		if ( preg_match( "/^(define|class_alias)\\( '(.*)' \\)$/Ds", $detail, $m ) ) {
+			$pos   = strrpos( $m[2], '\\' );
+			$short = strtolower( false === $pos ? $m[2] : substr( $m[2], $pos + 1 ) );
+			return array( 'define' === $m[1] ? 'const' : 'class_alias', array( $short ) );
+		}
+		if ( preg_match( '/^use (function|const) (\S+)$/D', $detail, $m ) ) {
+			return array( 'use_' . $m[1], array( $m[2] ) );
+		}
+		if ( preg_match( '/^use (\S+)$/D', $detail, $m ) ) {
+			return array( 'use', array( $m[1] ) );
+		}
+		if ( preg_match( '/^(class|interface|trait|enum|const) (\S+)$/D', $detail, $m ) ) {
+			return array( $m[1], array( strtolower( $m[2] ) ) );
+		}
+		if ( preg_match( '/^function (\S+)$/D', $detail, $m ) ) {
+			return array( 'function', array( $m[1] ) );
 		}
 		return array( '', array() );
 	}
@@ -217,7 +282,7 @@ final class Explanations {
 	 * @return string|null Null when no proof run captured PHP's wording.
 	 */
 	private static function php_message( string $rule, string $detail, string $target ): ?string {
-		list( $variant, $args ) = self::message_parts( $rule, $detail );
+		list( $variant, $args ) = self::message_parts( $rule, $detail, $target );
 		$template               = Php_Messages::for_rule( $rule, $variant, $target );
 		if ( null === $template ) {
 			return null;
@@ -386,6 +451,30 @@ final class Explanations {
 				/* translators: %s: PHP version, for example 8.4. */
 				$text = __( 'A class is named "_". PHP %s deprecates this name, which PHP plans to use for its own syntax, and writes a "Deprecated" notice when it compiles the file.', 'dragon-upgrade-breakage-forecast-for-php' );
 				break;
+			case 'finally_return':
+				/* translators: %s: PHP version, for example 8.6. */
+				$text = __( 'A return statement inside a finally block throws away the result or the exception of the try block. PHP %s deprecates it and writes a "Deprecated" notice when it compiles the file, each time the file is loaded; a later version is expected to refuse it.', 'dragon-upgrade-breakage-forecast-for-php' );
+				break;
+			case 'constructor_return':
+				/* translators: %s: PHP version, for example 8.6. */
+				$text = __( 'A constructor or destructor returns a value, or contains yield, which makes it a generator. PHP always ignored the value. PHP %s deprecates both and writes a "Deprecated" notice when it compiles the file; a later version is expected to refuse them.', 'dragon-upgrade-breakage-forecast-for-php' );
+				break;
+			case 'deprecated_name':
+				/* translators: %s: PHP version, for example 8.6. */
+				$text = __( 'PHP %s reserves this name for its own syntax: "let" and "is" as the name of a class, function, constant or imported name, "_" as a constant or imported name, "readonly" as a function name and "namespace" as a class constant. The code still works, but PHP writes a "Deprecated" notice, and a later version is expected to refuse the name.', 'dragon-upgrade-breakage-forecast-for-php' );
+				break;
+			case 'debuginfo_nullable':
+				/* translators: %s: PHP version, for example 8.6. */
+				$text = __( 'The __debugInfo() method is declared to return null as well as an array. PHP %s deprecates returning null from it and writes a "Deprecated" notice when it compiles the class.', 'dragon-upgrade-breakage-forecast-for-php' );
+				break;
+			case 'is_a_string':
+				/* translators: %s: PHP version, for example 8.6. */
+				$text = __( 'The code passes a class name string to is_a() or is_subclass_of() without allowing strings, so the call can only return false and the check probably never worked. PHP %s deprecates the call, and each call writes a "Deprecated" notice.', 'dragon-upgrade-breakage-forecast-for-php' );
+				break;
+			case 'session_handler_methods':
+				/* translators: %s: PHP version, for example 8.6. */
+				$text = __( 'A session handler class lacks create_sid() or validateId(), which PHP 9.0 is expected to require. From PHP %s, PHP writes a warning to the error log each time the class is declared; sessions keep working.', 'dragon-upgrade-breakage-forecast-for-php' );
+				break;
 			default:
 				/* translators: %s: PHP version, for example 8.0. */
 				$text = __( 'This code behaves differently from PHP %s. See the PHP manual for details.', 'dragon-upgrade-breakage-forecast-for-php' );
@@ -473,6 +562,18 @@ final class Explanations {
 				return __( 'Throw an exception, or call exit() with a message, instead of passing E_USER_ERROR.', 'dragon-upgrade-breakage-forecast-for-php' );
 			case 'underscore_class':
 				return __( 'Rename the class and update the code that uses it.', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'finally_return':
+				return __( 'Move the return after the try statement, or store the value in a variable inside finally and return it after the try statement.', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'constructor_return':
+				return __( 'Drop the value from the return statement, or move the code with yield into a separate method.', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'deprecated_name':
+				return __( 'Rename the class, function, constant or alias, and update the code that uses it.', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'debuginfo_nullable':
+				return __( 'Declare the return type as array and return an empty array instead of null.', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'is_a_string':
+				return __( 'Pass true as the third argument when the first one is a class name, as is_a( $class, Parent::class, true ).', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'session_handler_methods':
+				return __( 'Add create_sid() and validateId() methods to the class, or extend SessionHandler, which has both.', 'dragon-upgrade-breakage-forecast-for-php' );
 		}
 		return __( 'See the PHP manual page linked below for the replacement.', 'dragon-upgrade-breakage-forecast-for-php' );
 	}
@@ -663,6 +764,28 @@ final class Explanations {
 				return __( 'Use the mb_ereg*() / mb_regex_encoding() / mb_split() names', 'dragon-upgrade-breakage-forecast-for-php' );
 			case 'Use the preg_* functions':
 				return __( 'Use the preg_* functions', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use spl_object_id()':
+				return __( 'Use spl_object_id()', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use ReflectionExtension::getClassNames()':
+				return __( 'Use ReflectionExtension::getClassNames()', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use is_int()':
+				return __( 'Use is_int()', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use floatval()':
+				return __( 'Use floatval()', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use Collator::compare()':
+				return __( 'Use Collator::compare()', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use a userland phonetic matching library':
+				return __( 'Use a userland phonetic matching library', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use mysqli_character_set_name()':
+				return __( 'Use mysqli_character_set_name()', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use mysqli_prepare()':
+				return __( 'Use mysqli_prepare()', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use the preg_*() functions with the u modifier':
+				return __( 'Use the preg_*() functions with the u modifier', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Use Collator::sort() or Collator::asort()':
+				return __( 'Use Collator::sort() or Collator::asort()', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'Delete it; the mb_ereg*() functions it describes are deprecated':
+				return __( 'Delete it; the mb_ereg*() functions it describes are deprecated', 'dragon-upgrade-breakage-forecast-for-php' );
 			case 'Use the zend.assertions and assert.exception ini settings':
 				return __( 'Use the zend.assertions and assert.exception ini settings', 'dragon-upgrade-breakage-forecast-for-php' );
 		}
@@ -701,6 +824,8 @@ final class Explanations {
 				return __( 'Use ldap_exop_sync() when you need the response data.', 'dragon-upgrade-breakage-forecast-for-php' );
 			case 'get_defined_functions':
 				return __( 'Call get_defined_functions() without an argument.', 'dragon-upgrade-breakage-forecast-for-php' );
+			case 'define':
+				return __( 'Remove the third argument: constants are always case-sensitive.', 'dragon-upgrade-breakage-forecast-for-php' );
 		}
 		return __( 'Change the call to match the function\'s current signature in the PHP manual.', 'dragon-upgrade-breakage-forecast-for-php' );
 	}

@@ -238,8 +238,12 @@ final class Cli_Runner {
 	 */
 	private function row( array $record ): array {
 		$update = 'unknown';
+		$needs  = (string) ( $record['update_requires_php'] ?? '' );
 		if ( true === ( $record['update_available'] ?? null ) ) {
 			$update = 'yes' . ( ! empty( $record['new_version'] ) ? ' (' . $record['new_version'] . ')' : '' );
+		} elseif ( '' !== $needs ) {
+			// Core lists the update but will not install it on the site's PHP.
+			$update = 'no (' . ( ! empty( $record['new_version'] ) ? $record['new_version'] . ' ' : '' ) . 'needs PHP ' . $needs . ')';
 		} elseif ( false === ( $record['update_available'] ?? null ) ) {
 			$update = 'no';
 		}

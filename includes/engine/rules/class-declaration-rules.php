@@ -1,7 +1,8 @@
-<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName, Generic.Files.OneObjectStructurePerFile.MultipleFound -- six small related rules share one file.
+<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName, Generic.Files.OneObjectStructurePerFile.MultipleFound -- seven small related rules share one file.
 /**
  * Declaration rules: old-style constructors, __autoload, reserved names, the
- * class named underscore, parent:: without a parent and $GLOBALS writes.
+ * class named underscore, names PHP 8.6 deprecates, parent:: without a
+ * parent and $GLOBALS writes.
  *
  * @package DragonPhpCompatibilityChecker
  */
@@ -13,6 +14,7 @@ use DragonPhpCompatibilityChecker\Engine\Rule;
 use DragonPhpCompatibilityChecker\Engine\Rule_Tables;
 use DragonPhpCompatibilityChecker\Engine\Scope_Tracker;
 use DragonPhpCompatibilityChecker\Engine\Token;
+use DragonPhpCompatibilityChecker\Engine\Token_Stream;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -186,6 +188,244 @@ final class Underscore_Class_Rule implements Rule {
 				$ctx->report( 'underscore_class', '8.4', 'deprecated', (int) $record['line'], 'class _', $record['fqn'] );
 			}
 		);
+	}
+}
+
+/**
+ * Names PHP 8.6 deprecates (https://wiki.php.net/rfc/deprecations_php_8_6):
+ * "let" and "is" as the name of a class, interface, trait, enum, function or
+ * global constant, as a class alias or as an imported name; "_" as a
+ * constant name or as an imported class or constant name; "readonly" as a
+ * function name; "namespace" as a class constant or enumeration case name.
+ * Declarations and imports are reported while PHP compiles the file, so no
+ * runtime guard applies; define() and class_alias() with a literal name
+ * run at runtime, so guards apply. Methods, properties and class constants
+ * named let, is or _ are fine. Inside a namespace, PHP 8.6 compares a
+ * constant's own name exactly (const is, define( 'Ns\is' )), so IS or Let
+ * there are silent; outside one any case counts (proven).
+ */
+final class Deprecated_Name_Rule implements Rule {
+	/**
+	 * Lowercase names deprecated for classes, functions, constants and aliases.
+	 */
+	const LET_IS = array( 'let', 'is' );
+
+	/**
+	 * Stable rule id.
+	 *
+	 * @return string
+	 */
+	public function id(): string {
+		return 'deprecated_name';
+	}
+
+	/**
+	 * Registers the listeners.
+	 *
+	 * @param Scope_Tracker $tracker Tracker to listen on.
+	 * @param Context       $ctx     Reporting context.
+	 * @return void
+	 */
+	public function subscribe( Scope_Tracker $tracker, Context $ctx ): void {
+		$tracker->on(
+			'class_start',
+			static function ( array $record ) use ( $ctx ): void {
+				if ( 'anonymous' === $record['kind'] || ! in_array( strtolower( $record['name'] ), self::LET_IS, true ) ) {
+					return;
+				}
+				$ctx->report( 'deprecated_name', '8.6', 'deprecated', (int) $record['line'], $record['kind'] . ' ' . $record['name'] );
+			}
+		);
+		$tracker->on(
+			'function_signature',
+			static function ( array $func ) use ( $ctx ): void {
+				if ( $func['is_method'] || null === $func['name'] || ! in_array( strtolower( $func['name'] ), array( 'let', 'is', 'readonly' ), true ) ) {
+					return;
+				}
+				$ctx->report( 'deprecated_name', '8.6', 'deprecated', (int) $func['line'], 'function ' . $func['name'] );
+			}
+		);
+		$tracker->on(
+			'import',
+			static function ( array $d, int $index ) use ( $ctx ): void {
+				$lc    = strtolower( $d['alias'] );
+				$names = 'function' === $d['kind'] ? self::LET_IS : array( 'let', 'is', '_' );
+				if ( ! in_array( $lc, $names, true ) ) {
+					return;
+				}
+				$kind = 'class' === $d['kind'] ? '' : $d['kind'] . ' ';
+				$ctx->report( 'deprecated_name', '8.6', 'deprecated', $ctx->stream()->at( $index )->line, 'use ' . $kind . $d['alias'] );
+			}
+		);
+		$tracker->on(
+			'token',
+			static function ( array $d, int $index ) use ( $tracker, $ctx ): void {
+				$t = $d['token'];
+				if ( ( T_CONST !== $t->id && T_CASE !== $t->id ) || ! $ctx->applies( '8.6' ) ) {
+					return;
+				}
+				$blocks = $tracker->blocks();
+				$top    = $blocks[ count( $blocks ) - 1 ]['kind'];
+				if ( 'class' === $top ) {
+					self::class_constants( $ctx, $tracker, $index, T_CASE === $t->id );
+				} elseif ( T_CONST === $t->id && ( 'file' === $top || 'namespace' === $top ) && self::starts_statement( $ctx->stream()->at( $index - 1 ) ) ) {
+					self::global_constants( $ctx, $index );
+				}
+			}
+		);
+		$tracker->on(
+			'call',
+			static function ( array $d, int $index ) use ( $ctx ): void {
+				$lc = ltrim( $d['lc'], '\\' );
+				if ( ( 'define' !== $lc && 'class_alias' !== $lc ) || ! $ctx->applies( '8.6' ) || ! empty( $d['args']['unpack'] ) ) {
+					return;
+				}
+				$resolved = $ctx->resolver()->resolve_function( $d['name'] );
+				if ( ( $resolved['certain'] && $lc !== $resolved['fqn'] ) || $ctx->index()->has_function( $lc ) || ( ! $resolved['certain'] && $ctx->index()->has_function( (string) $resolved['fqn'] ) ) ) {
+					return;
+				}
+				$position = 'define' === $lc ? 0 : 1;
+				$ranges   = $d['args']['ranges'];
+				if ( ! isset( $ranges[ $position ] ) || $ranges[ $position ][0] !== $ranges[ $position ][1] ) {
+					return;
+				}
+				$stream = $ctx->stream();
+				$name   = self::literal( $stream->at( $ranges[ $position ][0] ) );
+				$short  = null === $name ? '' : (string) substr( $name, (int) strrpos( '\\' . $name, '\\' ) );
+				// PHP 8.6 compares a namespaced constant's own name exactly, a global one and a class alias in any case (proven).
+				if ( 'class_alias' === $lc || false === strpos( (string) $name, '\\' ) ) {
+					$short = strtolower( $short );
+				}
+				$names = 'define' === $lc ? array( 'let', 'is', '_' ) : self::LET_IS;
+				if ( ! in_array( $short, $names, true ) || $ctx->is_guarded( $index, array() ) ) {
+					return;
+				}
+				$ctx->report( 'deprecated_name', '8.6', 'deprecated', $stream->at( $index )->line, $lc . "( '" . $name . "' )" );
+			}
+		);
+	}
+
+	/**
+	 * Report the names of a const statement at the file or namespace level:
+	 * let, is and _, in any case outside a namespace, exactly inside one.
+	 *
+	 * @param Context $ctx   Context.
+	 * @param int     $index Index of 'const'.
+	 * @return void
+	 */
+	private static function global_constants( Context $ctx, int $index ): void {
+		$stream = $ctx->stream();
+		$global = '' === $ctx->resolver()->current_namespace();
+		foreach ( self::declared_names( $stream, $index ) as $at ) {
+			$name = $stream->at( $at );
+			// Outside a namespace the name is compared in any case; inside one, exactly.
+			if ( in_array( $global ? strtolower( $name->text ) : $name->text, array( 'let', 'is', '_' ), true ) ) {
+				$ctx->report( 'deprecated_name', '8.6', 'deprecated', $name->line, 'const ' . $name->text );
+			}
+		}
+	}
+
+	/**
+	 * Report a class constant or enumeration case named namespace.
+	 *
+	 * @param Context       $ctx     Context.
+	 * @param Scope_Tracker $tracker Tracker.
+	 * @param int           $index   Index of 'const' or 'case'.
+	 * @param bool          $is_case Whether it is an enumeration case.
+	 * @return void
+	 */
+	private static function class_constants( Context $ctx, Scope_Tracker $tracker, int $index, bool $is_case ): void {
+		$class = $tracker->current_class();
+		if ( null === $class || ( $is_case && 'enum' !== $class['kind'] ) ) {
+			return;
+		}
+		$stream = $ctx->stream();
+		$found  = array();
+		if ( $is_case ) {
+			$next = $stream->at( $index + 1 );
+			if ( null !== $next && T_NAMESPACE === $next->id ) {
+				$found[] = $index + 1;
+			}
+		} else {
+			foreach ( self::declared_names( $stream, $index ) as $at ) {
+				if ( T_NAMESPACE === $stream->at( $at )->id ) {
+					$found[] = $at;
+				}
+			}
+		}
+		$kind = 'anonymous' === $class['kind'] ? 'class' : $class['kind'];
+		foreach ( $found as $at ) {
+			$ctx->report( 'deprecated_name', '8.6', 'deprecated', $stream->at( $at )->line, ( $is_case ? 'case' : 'const' ) . ' namespace in ' . $kind . ' ' . $class['name'] );
+		}
+	}
+
+	/**
+	 * Most tokens one const statement is read for: a crafted file must not
+	 * make every const read to the end of the file.
+	 */
+	const MAX_STATEMENT_TOKENS = 4096;
+
+	/**
+	 * Indexes of the names a const statement declares: each token directly
+	 * before a top-level '=' up to the closing ';'. The read also stops at
+	 * the next const keyword (no statement holds two) and after
+	 * MAX_STATEMENT_TOKENS tokens.
+	 *
+	 * @param Token_Stream $stream Stream.
+	 * @param int          $index Index of 'const'.
+	 * @return int[]
+	 */
+	private static function declared_names( $stream, int $index ): array {
+		$out   = array();
+		$depth = 0;
+		$last  = $index + self::MAX_STATEMENT_TOKENS;
+		for ( $i = $index + 1; $i <= $last; $i++ ) {
+			$t = $stream->at( $i );
+			if ( null === $t || T_CONST === $t->id || ( 0 === $depth && ( $t->is( ';' ) || T_CLOSE_TAG === $t->id ) ) ) {
+				return $out;
+			}
+			if ( $t->is( '(' ) || $t->is( '[' ) || $t->is( '{' ) ) {
+				++$depth;
+			} elseif ( $t->is( ')' ) || $t->is( ']' ) || $t->is( '}' ) ) {
+				if ( 0 === $depth ) {
+					return $out;
+				}
+				--$depth;
+			} elseif ( 0 === $depth && $t->is( '=' ) && $i - 1 > $index ) {
+				$out[] = $i - 1;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether the token before a keyword ends the previous statement.
+	 *
+	 * @param Token|null $prev Previous significant token.
+	 * @return bool
+	 */
+	private static function starts_statement( $prev ): bool {
+		return null === $prev || $prev->is( ';' ) || $prev->is( '{' ) || $prev->is( '}' ) || T_CLOSE_TAG === $prev->id || T_INLINE_HTML === $prev->id;
+	}
+
+	/**
+	 * The value of a plain string literal token, or null.
+	 *
+	 * @param Token|null $t Token.
+	 * @return string|null
+	 */
+	private static function literal( $t ): ?string {
+		if ( null === $t || T_CONSTANT_ENCAPSED_STRING !== $t->id || strlen( $t->text ) < 2 ) {
+			return null;
+		}
+		$body = substr( $t->text, 1, -1 );
+		if ( "'" === $t->text[0] ) {
+			return str_replace( array( '\\\\', "\\'" ), array( '\\', "'" ), $body );
+		}
+		if ( false !== strpos( $body, '$' ) || 1 === preg_match( '/\\\\[^\\\\]/', $body ) ) {
+			return null;
+		}
+		return str_replace( '\\\\', '\\', $body );
 	}
 }
 

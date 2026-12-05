@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Dragon Upgrade Breakage Forecast for PHP
- * Description: Check your plugins and themes for code that breaks on PHP 8.1 to 8.5 before you upgrade. Precise, local, no account.
- * Version: 1.0.1
+ * Description: Check your plugins and themes for code that breaks on PHP 8.1 to 8.6 before you upgrade. Precise, local, no account.
+ * Version: 1.1.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Dragon Core
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DRAGONPHPCOMPATIBILITYCHECKER_VERSION', '1.0.1' );
+define( 'DRAGONPHPCOMPATIBILITYCHECKER_VERSION', '1.1.0' );
 define( 'DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_FILE', __FILE__ );
 define( 'DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -69,6 +69,7 @@ require_once DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_DIR . 'includes/class-admin.ph
 require_once DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_DIR . 'includes/class-cli-runner.php';
 require_once DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_DIR . 'includes/class-cli.php';
 require_once DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_DIR . 'includes/class-site-health.php';
+require_once DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_DIR . 'includes/class-review-prompt.php';
 require_once DRAGONPHPCOMPATIBILITYCHECKER_PLUGIN_DIR . 'includes/class-plugin.php';
 
 /**

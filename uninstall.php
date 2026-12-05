@@ -33,6 +33,7 @@ $dragonphpcompatibilitychecker_cleanup = static function (): void {
 		'dragonphpcompatibilitychecker_db_version',
 		'dragonphpcompatibilitychecker_version',
 		'dragonphpcompatibilitychecker_lock',
+		'dragonphpcompatibilitychecker_review_prompt',
 		'dragonphpcompatibilitychecker_delete_data_on_uninstall',
 	) as $option ) {
 		delete_option( $option );

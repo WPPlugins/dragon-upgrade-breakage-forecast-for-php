@@ -82,6 +82,13 @@ final class Token_Stream {
 	private $matches = array();
 
 	/**
+	 * Significant index => innermost open bracket, built by enclosing().
+	 *
+	 * @var int[]|null
+	 */
+	private $enclosing = null;
+
+	/**
 	 * Token ids that only exist on some PHP versions, keyed by constant name.
 	 * A missing constant maps to a value no token has.
 	 *
@@ -556,6 +563,35 @@ final class Token_Stream {
 	 */
 	public function matching( int $open ): int {
 		return isset( $this->matches[ $open ] ) ? $this->matches[ $open ] : -1;
+	}
+
+	/**
+	 * Index of the innermost bracket that is open at $i (paired by
+	 * pair_brackets(), so '{$' in a string counts), or -1. The map is built
+	 * once per stream, in one pass, the first time it is asked for.
+	 *
+	 * @param int $i Significant index.
+	 * @return int
+	 */
+	public function enclosing( int $i ): int {
+		if ( null === $this->enclosing ) {
+			$this->enclosing = array();
+			$stack           = array();
+			$top             = -1;
+			$count           = count( $this->tokens );
+			for ( $k = 0; $k < $count; $k++ ) {
+				while ( $top >= 0 && $this->matches[ $top ] < $k ) {
+					array_pop( $stack );
+					$top = array() === $stack ? -1 : (int) end( $stack );
+				}
+				$this->enclosing[ $k ] = $top;
+				if ( isset( $this->matches[ $k ] ) ) {
+					$stack[] = $k;
+					$top     = $k;
+				}
+			}
+		}
+		return isset( $this->enclosing[ $i ] ) ? $this->enclosing[ $i ] : -1;
 	}
 
 	/**

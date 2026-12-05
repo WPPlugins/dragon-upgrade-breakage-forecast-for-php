@@ -1,4 +1,4 @@
-<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName, Generic.Files.OneObjectStructurePerFile.MultipleFound -- two small related rules and their shared helper share one file.
+<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName, Generic.Files.OneObjectStructurePerFile.MultipleFound -- three small related rules and their shared helper share one file.
 /**
  * Parameter signature rules.
  *
@@ -136,6 +136,59 @@ final class Implicitly_Nullable_Rule implements Rule {
 					}
 					$ctx->report( 'implicitly_nullable', '8.4', 'deprecated', (int) $param['line'], $param['name'] . $names->suffix( $d ) );
 				}
+			}
+		);
+	}
+}
+
+/**
+ * A __debugInfo() method declared to return ?array (or array|null): PHP 8.6
+ * deprecates the nullable return type, because null from __debugInfo() is
+ * deprecated. PHP prints the deprecation while compiling the class, so no
+ * runtime guard applies. Methods of anonymous classes are left out (PHP
+ * names those after the file).
+ */
+final class Debuginfo_Nullable_Rule implements Rule {
+	/**
+	 * Stable rule id.
+	 *
+	 * @return string
+	 */
+	public function id(): string {
+		return 'debuginfo_nullable';
+	}
+
+	/**
+	 * Registers the signature listener.
+	 *
+	 * @param Scope_Tracker $tracker Tracker to listen on.
+	 * @param Context       $ctx     Reporting context.
+	 * @return void
+	 */
+	public function subscribe( Scope_Tracker $tracker, Context $ctx ): void {
+		// The namespace as written: PHP names the class with it.
+		$ns = '';
+		$tracker->on(
+			'namespace',
+			static function ( array $d ) use ( &$ns ): void {
+				$ns = isset( $d['text'] ) ? ltrim( (string) $d['text'], '\\' ) : '';
+			}
+		);
+		$tracker->on(
+			'function_signature',
+			function ( array $d ) use ( $tracker, $ctx, &$ns ): void {
+				if ( ! $d['is_method'] || null === $d['name'] || '__debuginfo' !== strtolower( $d['name'] ) || null === $d['return_type'] ) {
+					return;
+				}
+				$type = strtolower( (string) preg_replace( '/\s+/', '', $d['return_type'] ) );
+				if ( ! in_array( $type, array( '?array', 'array|null', 'null|array' ), true ) ) {
+					return;
+				}
+				$class = $tracker->current_class();
+				if ( null === $class || 'anonymous' === $class['kind'] ) {
+					return;
+				}
+				$ctx->report( 'debuginfo_nullable', '8.6', 'deprecated', (int) $d['line'], ( '' === $ns ? '' : $ns . '\\' ) . $class['name'] . '::' . $d['name'] );
 			}
 		);
 	}

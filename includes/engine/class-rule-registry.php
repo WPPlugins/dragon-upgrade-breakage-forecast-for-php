@@ -12,12 +12,17 @@ use DragonPhpCompatibilityChecker\Engine\Rules\Autoload_Function_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Backtick_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Case_Semicolon_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Constant_Rule;
+use DragonPhpCompatibilityChecker\Engine\Rules\Constructor_Return_Rule;
+use DragonPhpCompatibilityChecker\Engine\Rules\Debuginfo_Nullable_Rule;
+use DragonPhpCompatibilityChecker\Engine\Rules\Deprecated_Name_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Dollar_Brace_Interpolation_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Dynamic_Property_Rule;
+use DragonPhpCompatibilityChecker\Engine\Rules\Finally_Return_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Function_Call_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Globals_Write_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Http_Response_Header_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Implicitly_Nullable_Rule;
+use DragonPhpCompatibilityChecker\Engine\Rules\Is_A_String_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Nested_Ternary_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Noncanonical_Cast_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Null_Array_Offset_Rule;
@@ -30,6 +35,7 @@ use DragonPhpCompatibilityChecker\Engine\Rules\Required_After_Optional_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Reserved_Name_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Return_Type_Will_Change_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Serializable_Without_Magic_Rule;
+use DragonPhpCompatibilityChecker\Engine\Rules\Session_Handler_Methods_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Static_Call_Nonstatic_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\String_Curly_Offset_Rule;
 use DragonPhpCompatibilityChecker\Engine\Rules\Trigger_Error_User_Error_Rule;
@@ -76,6 +82,12 @@ final class Rule_Registry {
 			new Static_Call_Nonstatic_Rule(),
 			new Relative_Callable_String_Rule(),
 			new Trigger_Error_User_Error_Rule(),
+			new Finally_Return_Rule(),
+			new Constructor_Return_Rule(),
+			new Deprecated_Name_Rule(),
+			new Debuginfo_Nullable_Rule(),
+			new Is_A_String_Rule(),
+			new Session_Handler_Methods_Rule(),
 		);
 	}
 
@@ -93,13 +105,18 @@ final class Rule_Registry {
 			'autoload_function',
 			'backtick_operator',
 			'case_semicolon',
+			'constructor_return',
+			'debuginfo_nullable',
 			'deprecated_constant',
 			'deprecated_function',
+			'deprecated_name',
 			'dollar_brace_interpolation',
 			'dynamic_property',
+			'finally_return',
 			'globals_write',
 			'http_response_header',
 			'implicitly_nullable',
+			'is_a_string',
 			'nested_ternary',
 			'noncanonical_cast',
 			'null_array_offset',
@@ -113,6 +130,7 @@ final class Rule_Registry {
 			'reserved_name',
 			'return_type_will_change',
 			'serializable_without_magic',
+			'session_handler_methods',
 			'static_call_nonstatic',
 			'string_curly_offset',
 			'trigger_error_user_error',

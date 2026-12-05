@@ -425,6 +425,110 @@ final class Rule_Tables {
 				'version' => '8.5',
 				'fix'     => 'Use stream_set_timeout()',
 			),
+			'spl_object_hash'              => array(
+				'version' => '8.6',
+				'fix'     => 'Use spl_object_id()',
+			),
+			'spl_classes'                  => array(
+				'version' => '8.6',
+				'fix'     => 'Use ReflectionExtension::getClassNames()',
+			),
+			'is_integer'                   => array(
+				'version' => '8.6',
+				'fix'     => 'Use is_int()',
+			),
+			'is_long'                      => array(
+				'version' => '8.6',
+				'fix'     => 'Use is_int()',
+			),
+			'is_double'                    => array(
+				'version' => '8.6',
+				'fix'     => 'Use is_float()',
+			),
+			'doubleval'                    => array(
+				'version' => '8.6',
+				'fix'     => 'Use floatval()',
+			),
+			'strcoll'                      => array(
+				'version' => '8.6',
+				'fix'     => 'Use Collator::compare()',
+			),
+			'metaphone'                    => array(
+				'version' => '8.6',
+				'fix'     => 'Use a userland phonetic matching library',
+			),
+			'mysqli_get_charset'           => array(
+				'version' => '8.6',
+				'fix'     => 'Use mysqli_character_set_name()',
+			),
+			'mysqli_stmt_init'             => array(
+				'version' => '8.6',
+				'fix'     => 'Use mysqli_prepare()',
+			),
+			'mb_ereg'                      => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_match'                => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_replace'              => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_replace_callback'     => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_search'               => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_search_getpos'        => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_search_getregs'       => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_search_init'          => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_search_pos'           => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_search_regs'          => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_ereg_search_setpos'        => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_eregi'                     => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_eregi_replace'             => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_regex_encoding'            => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_regex_set_options'         => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
+			'mb_split'                     => array(
+				'version' => '8.6',
+				'fix'     => 'Use the preg_*() functions with the u modifier',
+			),
 		);
 	}
 
@@ -503,6 +607,14 @@ final class Rule_Tables {
 			'date_rfc7231'                  => array(
 				'version' => '8.5',
 				'fix'     => 'Use the literal format D, d M Y H:i:s \\G\\M\\T',
+			),
+			'sort_locale_string'            => array(
+				'version' => '8.6',
+				'fix'     => 'Use Collator::sort() or Collator::asort()',
+			),
+			'mb_oniguruma_version'          => array(
+				'version' => '8.6',
+				'fix'     => 'Delete it; the mb_ereg*() functions it describes are deprecated',
 			),
 		);
 	}
@@ -782,6 +894,14 @@ final class Rule_Tables {
 				'exactly'  => null,
 				'named'    => array(),
 			),
+			'define'                    => array(
+				'version'  => '8.6',
+				'severity' => 'deprecated',
+				'min'      => null,
+				'max'      => 2,
+				'exactly'  => null,
+				'named'    => array(),
+			),
 		);
 	}
 
@@ -841,7 +961,9 @@ final class Rule_Tables {
 	 * method without a return type gets the same deprecation as an
 	 * implementation of the interfaces above. Non-final classes of the core,
 	 * date, SPL, standard and session extensions; Reflection is left out.
-	 * Generated on PHP 8.1 by tests/tools/tentative-return-methods.php.
+	 * Generated on PHP 8.1 by tests/tools/tentative-return-methods.php, plus
+	 * SessionHandler::validateId, which PHP 8.6 added with a tentative return
+	 * type (see tentative_return_versions()).
 	 *
 	 * @return array
 	 */
@@ -900,7 +1022,7 @@ final class Rule_Tables {
 			'recursivetreeiterator'           => array( 'RecursiveIteratorIterator::beginChildren', 'RecursiveIteratorIterator::beginIteration', 'RecursiveIteratorIterator::callGetChildren', 'RecursiveIteratorIterator::callHasChildren', 'RecursiveTreeIterator::current', 'RecursiveIteratorIterator::endChildren', 'RecursiveIteratorIterator::endIteration', 'RecursiveIteratorIterator::getDepth', 'RecursiveTreeIterator::getEntry', 'RecursiveIteratorIterator::getInnerIterator', 'RecursiveIteratorIterator::getMaxDepth', 'RecursiveTreeIterator::getPostfix', 'RecursiveTreeIterator::getPrefix', 'RecursiveIteratorIterator::getSubIterator', 'RecursiveTreeIterator::key', 'RecursiveIteratorIterator::next', 'RecursiveIteratorIterator::nextElement', 'RecursiveIteratorIterator::rewind', 'RecursiveIteratorIterator::setMaxDepth', 'RecursiveTreeIterator::setPostfix', 'RecursiveTreeIterator::setPrefixPart', 'RecursiveIteratorIterator::valid' ),
 			'regexiterator'                   => array( 'RegexIterator::accept', 'IteratorIterator::current', 'RegexIterator::getFlags', 'IteratorIterator::getInnerIterator', 'RegexIterator::getMode', 'RegexIterator::getPregFlags', 'RegexIterator::getRegex', 'IteratorIterator::key', 'FilterIterator::next', 'FilterIterator::rewind', 'RegexIterator::setFlags', 'RegexIterator::setMode', 'RegexIterator::setPregFlags', 'IteratorIterator::valid' ),
 			'runtimeexception'                => array( 'Exception::__wakeup' ),
-			'sessionhandler'                  => array( 'SessionHandler::close', 'SessionHandler::create_sid', 'SessionHandler::destroy', 'SessionHandler::gc', 'SessionHandler::open', 'SessionHandler::read', 'SessionHandler::write' ),
+			'sessionhandler'                  => array( 'SessionHandler::close', 'SessionHandler::create_sid', 'SessionHandler::destroy', 'SessionHandler::gc', 'SessionHandler::open', 'SessionHandler::read', 'SessionHandler::validateId', 'SessionHandler::write' ),
 			'spldoublylinkedlist'             => array( 'SplDoublyLinkedList::__debugInfo', 'SplDoublyLinkedList::__serialize', 'SplDoublyLinkedList::__unserialize', 'SplDoublyLinkedList::add', 'SplDoublyLinkedList::bottom', 'SplDoublyLinkedList::count', 'SplDoublyLinkedList::current', 'SplDoublyLinkedList::getIteratorMode', 'SplDoublyLinkedList::isEmpty', 'SplDoublyLinkedList::key', 'SplDoublyLinkedList::next', 'SplDoublyLinkedList::offsetExists', 'SplDoublyLinkedList::offsetGet', 'SplDoublyLinkedList::offsetSet', 'SplDoublyLinkedList::offsetUnset', 'SplDoublyLinkedList::pop', 'SplDoublyLinkedList::prev', 'SplDoublyLinkedList::push', 'SplDoublyLinkedList::rewind', 'SplDoublyLinkedList::serialize', 'SplDoublyLinkedList::setIteratorMode', 'SplDoublyLinkedList::shift', 'SplDoublyLinkedList::top', 'SplDoublyLinkedList::unserialize', 'SplDoublyLinkedList::unshift', 'SplDoublyLinkedList::valid' ),
 			'splfileinfo'                     => array( 'SplFileInfo::__debugInfo', 'SplFileInfo::getATime', 'SplFileInfo::getBasename', 'SplFileInfo::getCTime', 'SplFileInfo::getExtension', 'SplFileInfo::getFileInfo', 'SplFileInfo::getFilename', 'SplFileInfo::getGroup', 'SplFileInfo::getInode', 'SplFileInfo::getLinkTarget', 'SplFileInfo::getMTime', 'SplFileInfo::getOwner', 'SplFileInfo::getPath', 'SplFileInfo::getPathInfo', 'SplFileInfo::getPathname', 'SplFileInfo::getPerms', 'SplFileInfo::getRealPath', 'SplFileInfo::getSize', 'SplFileInfo::getType', 'SplFileInfo::isDir', 'SplFileInfo::isExecutable', 'SplFileInfo::isFile', 'SplFileInfo::isLink', 'SplFileInfo::isReadable', 'SplFileInfo::isWritable', 'SplFileInfo::openFile', 'SplFileInfo::setFileClass', 'SplFileInfo::setInfoClass' ),
 			'splfileobject'                   => array( 'SplFileInfo::__debugInfo', 'SplFileObject::current', 'SplFileObject::eof', 'SplFileObject::fflush', 'SplFileObject::fgetc', 'SplFileObject::fgetcsv', 'SplFileObject::fgets', 'SplFileObject::flock', 'SplFileObject::fpassthru', 'SplFileObject::fputcsv', 'SplFileObject::fread', 'SplFileObject::fscanf', 'SplFileObject::fseek', 'SplFileObject::fstat', 'SplFileObject::ftell', 'SplFileObject::ftruncate', 'SplFileObject::fwrite', 'SplFileInfo::getATime', 'SplFileInfo::getBasename', 'SplFileObject::getChildren', 'SplFileObject::getCsvControl', 'SplFileInfo::getCTime', 'SplFileObject::getCurrentLine', 'SplFileInfo::getExtension', 'SplFileInfo::getFileInfo', 'SplFileInfo::getFilename', 'SplFileObject::getFlags', 'SplFileInfo::getGroup', 'SplFileInfo::getInode', 'SplFileInfo::getLinkTarget', 'SplFileObject::getMaxLineLen', 'SplFileInfo::getMTime', 'SplFileInfo::getOwner', 'SplFileInfo::getPath', 'SplFileInfo::getPathInfo', 'SplFileInfo::getPathname', 'SplFileInfo::getPerms', 'SplFileInfo::getRealPath', 'SplFileInfo::getSize', 'SplFileInfo::getType', 'SplFileObject::hasChildren', 'SplFileInfo::isDir', 'SplFileInfo::isExecutable', 'SplFileInfo::isFile', 'SplFileInfo::isLink', 'SplFileInfo::isReadable', 'SplFileInfo::isWritable', 'SplFileObject::key', 'SplFileObject::next', 'SplFileInfo::openFile', 'SplFileObject::rewind', 'SplFileObject::seek', 'SplFileObject::setCsvControl', 'SplFileInfo::setFileClass', 'SplFileObject::setFlags', 'SplFileInfo::setInfoClass', 'SplFileObject::setMaxLineLen', 'SplFileObject::valid' ),
@@ -1325,6 +1447,103 @@ final class Rule_Tables {
 			'splpriorityqueue::valid'                      => 'SplPriorityQueue::valid(): bool',
 			'splqueue::dequeue'                            => 'SplQueue::dequeue(): mixed',
 			'splqueue::enqueue'                            => 'SplQueue::enqueue(mixed $value): void',
+		);
+	}
+
+	/**
+	 * How the declarations PHP prints for tentative return types changed after
+	 * 8.1, by the version that changed them (only keys of
+	 * tentative_return_declarations(), plus methods added later). Generated by
+	 * running tests/tools/tentative-return-methods.php on php:8.1-cli to
+	 * php:8.6-cli and keeping each version's differences from the one before.
+	 *
+	 * @return array Version => lowercase Class::method => declaration.
+	 */
+	public static function tentative_return_declaration_changes(): array {
+		return array(
+			'8.2' => array(
+				'datetime::createfromimmutable'        => 'DateTime::createFromImmutable(DateTimeImmutable $object): static',
+				'datetimeimmutable::createfrommutable' => 'DateTimeImmutable::createFromMutable(DateTime $object): static',
+				'emptyiterator::valid'                 => 'EmptyIterator::valid(): false',
+				'splfileobject::getchildren'           => 'SplFileObject::getChildren(): null',
+				'splfileobject::haschildren'           => 'SplFileObject::hasChildren(): false',
+			),
+			'8.3' => array(
+				'arrayiterator::asort'       => 'ArrayIterator::asort(int $flags = SORT_REGULAR): true',
+				'arrayiterator::ksort'       => 'ArrayIterator::ksort(int $flags = SORT_REGULAR): true',
+				'arrayiterator::natcasesort' => 'ArrayIterator::natcasesort(): true',
+				'arrayiterator::natsort'     => 'ArrayIterator::natsort(): true',
+				'arrayiterator::uasort'      => 'ArrayIterator::uasort(callable $callback): true',
+				'arrayiterator::uksort'      => 'ArrayIterator::uksort(callable $callback): true',
+				'arrayobject::asort'         => 'ArrayObject::asort(int $flags = SORT_REGULAR): true',
+				'arrayobject::ksort'         => 'ArrayObject::ksort(int $flags = SORT_REGULAR): true',
+				'arrayobject::natcasesort'   => 'ArrayObject::natcasesort(): true',
+				'arrayobject::natsort'       => 'ArrayObject::natsort(): true',
+				'arrayobject::uasort'        => 'ArrayObject::uasort(callable $callback): true',
+				'arrayobject::uksort'        => 'ArrayObject::uksort(callable $callback): true',
+			),
+			'8.4' => array(
+				'dateinterval::createfromdatestring' => 'DateInterval::createFromDateString(string $datetime): DateInterval',
+				'datetime::modify'                   => 'DateTime::modify(string $modifier): DateTime',
+				'datetimeimmutable::modify'          => 'DateTimeImmutable::modify(string $modifier): DateTimeImmutable',
+				'splheap::insert'                    => 'SplHeap::insert(mixed $value): true',
+				'splheap::recoverfromcorruption'     => 'SplHeap::recoverFromCorruption(): true',
+			),
+			'8.5' => array(
+				'datetimezone::gettransitions' => 'DateTimeZone::getTransitions(int $timestampBegin = PHP_INT_MIN, int $timestampEnd = 2147483647): array|false',
+				'splfileobject::fwrite'        => 'SplFileObject::fwrite(string $data, ?int $length = null): int|false',
+			),
+			'8.6' => array(
+				'dateinterval::__set_state'       => 'DateInterval::__set_state(array $array): static',
+				'dateperiod::__set_state'         => 'DatePeriod::__set_state(array $array): static',
+				'datetimeimmutable::__set_state'  => 'DateTimeImmutable::__set_state(array $array): static',
+				'datetimeimmutable::add'          => 'DateTimeImmutable::add(DateInterval $interval): static',
+				'datetimeimmutable::modify'       => 'DateTimeImmutable::modify(string $modifier): static',
+				'datetimeimmutable::setdate'      => 'DateTimeImmutable::setDate(int $year, int $month, int $day): static',
+				'datetimeimmutable::setisodate'   => 'DateTimeImmutable::setISODate(int $year, int $week, int $dayOfWeek = 1): static',
+				'datetimeimmutable::settime'      => 'DateTimeImmutable::setTime(int $hour, int $minute, int $second = 0, int $microsecond = 0): static',
+				'datetimeimmutable::settimestamp' => 'DateTimeImmutable::setTimestamp(int $timestamp): static',
+				'datetimeimmutable::settimezone'  => 'DateTimeImmutable::setTimezone(DateTimeZone $timezone): static',
+				'datetimeimmutable::sub'          => 'DateTimeImmutable::sub(DateInterval $interval): static',
+				'datetimezone::__set_state'       => 'DateTimeZone::__set_state(array $array): static',
+				'directoryiterator::current'      => 'DirectoryIterator::current(): SplFileInfo|static|string',
+				'directoryiterator::key'          => 'DirectoryIterator::key(): string|int',
+				'filesystemiterator::current'     => 'FilesystemIterator::current(): SplFileInfo|static|string',
+				'sessionhandler::validateid'      => 'SessionHandler::validateId(string $id): bool',
+			),
+		);
+	}
+
+	/**
+	 * The declarations PHP prints on a target version: the 8.1 table with the
+	 * changes up to that version applied. No target means 8.1.
+	 *
+	 * @param string $target PHP version, for example 8.6.
+	 * @return array Lowercase Class::method => declaration.
+	 */
+	public static function tentative_return_declarations_for( string $target ): array {
+		$out = self::tentative_return_declarations();
+		if ( '' === $target ) {
+			return $out;
+		}
+		foreach ( self::tentative_return_declaration_changes() as $version => $changes ) {
+			if ( version_compare( (string) $version, $target, '<=' ) ) {
+				$out = array_merge( $out, $changes );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Methods whose tentative return type came after PHP 8.1, by the version
+	 * that added it (lowercase Class::method of the declaring class).
+	 * Methods PHP added later with a tentative type count from that version.
+	 *
+	 * @return array
+	 */
+	public static function tentative_return_versions(): array {
+		return array(
+			'sessionhandler::validateid' => '8.6',
 		);
 	}
 }

@@ -488,6 +488,7 @@ abstract class Token_Pattern_Variable_Rule implements Rule {
 		$declared  = array();
 		$skip_args = $this->skips_unresolved_call_args();
 		$compiled  = $this->compile_time();
+		$lists     = array();
 		$tracker->on(
 			'class_start',
 			static function ( array $data ) use ( &$declared, $tracker ) {
@@ -497,10 +498,40 @@ abstract class Token_Pattern_Variable_Rule implements Rule {
 			}
 		);
 		$tracker->on(
+			'class_end',
+			static function ( array $data ) use ( &$declared ) {
+				if ( 'class' !== $data['kind'] || ! isset( $declared[ 'class:' . $data['fqn'] ] ) || ! Token_Pattern_Variable_Rule::binds_early( $data, $declared ) ) {
+					return;
+				}
+				$declared[ 'bound:' . $data['fqn'] ] = true;
+				if ( isset( $declared[ 'ctorsig:' . $data['fqn'] ] ) ) {
+					$declared[ 'ctor:' . $data['fqn'] ] = $declared[ 'ctorsig:' . $data['fqn'] ];
+				}
+			}
+		);
+		$tracker->on(
 			'function_signature',
 			static function ( array $data ) use ( &$assigned, &$declared, $variables, $tracker ) {
 				if ( null !== $data['name'] && ! $data['is_method'] && Token_Pattern_Variable_Rule::at_top_level( $tracker->blocks() ) ) {
 					$declared[ strtolower( (string) $data['name'] ) ] = true;
+				}
+				$class = $tracker->current_class();
+				if ( $data['is_method'] && null !== $class && '__construct' === strtolower( (string) $data['name'] ) ) {
+					// Which parameters take a reference: PHP 8.6 compiles those arguments as writes.
+					$refs = array();
+					$from = -1;
+					foreach ( $data['params'] as $n => $param ) {
+						if ( ! empty( $param['by_ref'] ) ) {
+							$refs[ $n ] = true;
+							if ( ! empty( $param['variadic'] ) && $from < 0 ) {
+								$from = $n;
+							}
+						}
+					}
+					$declared[ 'ctorsig:' . $class['fqn'] ] = array(
+						'refs' => $refs,
+						'from' => $from,
+					);
 				}
 				foreach ( $data['params'] as $param ) {
 					$name = '$' === substr( (string) $param['name'], 0, 1 ) ? (string) $param['name'] : '$' . $param['name'];
@@ -512,12 +543,13 @@ abstract class Token_Pattern_Variable_Rule implements Rule {
 		);
 		$tracker->on(
 			'token',
-			static function ( array $data, int $index ) use ( $ctx, $tracker, $variables, $globals, $skip_args, $compiled, &$declared, &$reads, &$assigned ) {
+			static function ( array $data, int $index ) use ( $ctx, $tracker, $variables, $globals, $skip_args, $compiled, &$declared, &$reads, &$assigned, &$lists ) {
 				$t = $data['token'];
 				if ( T_VARIABLE !== $t->id || ! isset( $variables[ $t->text ] ) ) {
 					return;
 				}
-				if ( ! $ctx->applies( $variables[ $t->text ][0] ) ) {
+				$version = $variables[ $t->text ][0];
+				if ( ! $ctx->applies( $version ) && ! ( $skip_args && $ctx->applies( '8.6' ) ) ) {
 					return;
 				}
 				$stream = $ctx->stream();
@@ -544,26 +576,39 @@ abstract class Token_Pattern_Variable_Rule implements Rule {
 					}
 				}
 				if ( $skip_args && Token_Pattern_Variable_Rule::is_unresolved_call_arg( $stream, $index, $after, $tracker->resolver(), $declared ) ) {
+					// PHP 8.6 resolves new of a class whose constructor it already compiled, so that read is reported there.
+					$by_ref = false;
+					if ( ! $ctx->applies( '8.6' ) || ! Token_Pattern_Variable_Rule::is_known_constructor_arg( $stream, $index, $after, $tracker, $declared, $lists, $by_ref ) ) {
+						if ( $by_ref ) {
+							// PHP 8.6 compiles it as a write, and then stays silent on the variable's other reads.
+							$assigned[ $t->text ] = true;
+						}
+						return;
+					}
+					$version = '8.6';
+				}
+				if ( ! $ctx->applies( $version ) ) {
 					return;
 				}
 				if ( ! $compiled && $ctx->is_guarded( $index, array( substr( $t->text, 1 ) ) ) ) {
 					return;
 				}
-				$reads[] = array( $t->text, $index, $t->line );
+				$reads[] = array( $t->text, $index, $t->line, $version );
 			}
 		);
 		$tracker->on(
 			'file_end',
-			static function () use ( $ctx, $id, $variables, &$reads, &$assigned ) {
+			static function () use ( $ctx, $id, $variables, &$reads, &$assigned, &$lists ) {
 				foreach ( $reads as $read ) {
 					if ( isset( $assigned[ $read[0] ] ) ) {
 						continue;
 					}
-					list( $version, $severity ) = $variables[ $read[0] ];
-					$ctx->report( $id, $version, $severity, $read[2], $read[0] );
+					$severity = $variables[ $read[0] ][1];
+					$ctx->report( $id, $read[3], $severity, $read[2], $read[0] );
 				}
 				$reads    = array();
 				$assigned = array();
+				$lists    = array();
 			}
 		);
 	}
@@ -613,31 +658,7 @@ abstract class Token_Pattern_Variable_Rule implements Rule {
 	 * @return bool
 	 */
 	public static function is_unresolved_call_arg( $stream, int $index, int $after, Name_Resolver $resolver, array $declared ): bool {
-		$next = $stream->at( $after );
-		$prev = $stream->at( $index - 1 );
-		if ( $after === $index + 1 || null === $next || null === $prev || ! ( $next->is( ',' ) || $next->is( ')' ) ) || ! ( $prev->is( '(' ) || $prev->is( ',' ) ) ) {
-			return false;
-		}
-		$depth = 0;
-		$open  = -1;
-		for ( $j = $index - 1; $j >= 0; --$j ) {
-			$t = $stream->at( $j );
-			if ( null === $t ) {
-				return false;
-			}
-			if ( $t->is( ')' ) || $t->is( ']' ) || $t->is( '}' ) ) {
-				++$depth;
-			} elseif ( $t->is( '(' ) || $t->is( '[' ) || $t->is( '{' ) ) {
-				if ( 0 === $depth ) {
-					if ( ! $t->is( '(' ) ) {
-						return false;
-					}
-					$open = $j;
-					break;
-				}
-				--$depth;
-			}
-		}
+		$open   = self::arg_list_open( $stream, $index, $after );
 		$callee = $stream->at( $open - 1 );
 		if ( $open < 1 || null === $callee ) {
 			return false;
@@ -675,6 +696,123 @@ abstract class Token_Pattern_Variable_Rule implements Rule {
 		}
 		$lc = $callee->name_lc();
 		return ! isset( $declared[ $lc ] ) && ! self::is_internal_function( $lc );
+	}
+
+	/**
+	 * Index of the '(' of the argument list a dim read sits in on its own
+	 * (as a whole argument), or -1.
+	 *
+	 * @param Token_Stream $stream Stream.
+	 * @param int          $index  Variable index.
+	 * @param int          $after  Index after the offsets.
+	 * @return int
+	 */
+	private static function arg_list_open( $stream, int $index, int $after ): int {
+		$next = $stream->at( $after );
+		$prev = $stream->at( $index - 1 );
+		if ( $after === $index + 1 || null === $next || null === $prev || ! ( $next->is( ',' ) || $next->is( ')' ) ) || ! ( $prev->is( '(' ) || $prev->is( ',' ) ) ) {
+			return -1;
+		}
+		$open = $stream->enclosing( $index );
+		$t    = $stream->at( $open );
+		return null !== $t && $t->is( '(' ) ? $open : -1;
+	}
+
+	/**
+	 * Whether a class is one PHP links while compiling the file: a class with
+	 * no interfaces and no traits whose parent, if any, was itself linked
+	 * earlier in the file. Only then does PHP 8.6 know its constructor when
+	 * it compiles a later new (proven on php:8.6).
+	 *
+	 * @param array $data     Class record.
+	 * @param array $declared See is_unresolved_call_arg().
+	 * @return bool
+	 */
+	public static function binds_early( array $data, array $declared ): bool {
+		if ( ! empty( $data['interfaces'] ) || ! empty( $data['traits'] ) ) {
+			return false;
+		}
+		$parent = isset( $data['parent'] ) ? ltrim( strtolower( (string) $data['parent'] ), '\\' ) : '';
+		return '' === $parent || isset( $declared[ 'bound:' . $parent ] );
+	}
+
+	/**
+	 * Whether a dim read is, on its own, an argument of new for a class whose
+	 * constructor PHP 8.6 knows while compiling the call, at a position whose
+	 * parameter does not take a reference (proven on php:8.6): a class
+	 * linked earlier in the file (binds_early()) with its own __construct,
+	 * or self in a method body (not a closure in it) of such a class below
+	 * its __construct. A constructor inherited from a parent or a trait, a
+	 * class of PHP itself, static and parent are left out (unreported).
+	 *
+	 * @param Token_Stream  $stream   Stream.
+	 * @param int           $index    Variable index.
+	 * @param int           $after    Index after the offsets.
+	 * @param Scope_Tracker $tracker  Tracker at the read.
+	 * @param array         $declared See is_unresolved_call_arg(); 'ctor:' plus a class name holds its constructor's by-reference parameter positions ('refs') and the first by-reference variadic one ('from', -1 for none).
+	 * @param array         $lists    Argument ranges by opening bracket, kept by the caller for the file.
+	 * @param bool          $by_ref   Set when the argument goes to a by-reference parameter, which PHP compiles as a write.
+	 * @return bool
+	 */
+	public static function is_known_constructor_arg( $stream, int $index, int $after, Scope_Tracker $tracker, array $declared, array &$lists = array(), bool &$by_ref = false ): bool {
+		$by_ref = false;
+		$open   = self::arg_list_open( $stream, $index, $after );
+		$callee = $stream->at( $open - 1 );
+		$new    = $stream->at( $open - 2 );
+		if ( $open < 2 || null === $callee || null === $new || T_NEW !== $new->id || Token::T_NAME !== $callee->id ) {
+			return false;
+		}
+		if ( 'self' === $callee->name_lc() ) {
+			$class  = $tracker->current_class();
+			$blocks = $tracker->blocks();
+			$fn     = -1;
+			for ( $k = count( $blocks ) - 1; $k >= 1; $k-- ) {
+				if ( in_array( $blocks[ $k ]['kind'], array( 'function', 'closure', 'arrow', 'class' ), true ) ) {
+					$fn = $k;
+					break;
+				}
+			}
+			$func = $tracker->current_function();
+			if ( null === $class || 'class' !== $class['kind'] || $fn < 1 || 'function' !== $blocks[ $fn ]['kind'] || 'class' !== $blocks[ $fn - 1 ]['kind'] || null === $func || empty( $func['is_method'] ) ) {
+				return false;
+			}
+			if ( ! isset( $class['methods']['__construct'], $declared[ 'ctorsig:' . $class['fqn'] ], $declared[ 'class:' . $class['fqn'] ] ) || ! self::binds_early( $class, $declared ) ) {
+				return false;
+			}
+			$refs = $declared[ 'ctorsig:' . $class['fqn'] ];
+		} else {
+			$fqn = $tracker->resolver()->resolve_class( $callee->text );
+			if ( ! isset( $declared[ 'ctor:' . $fqn ] ) ) {
+				return false;
+			}
+			$refs = $declared[ 'ctor:' . $fqn ];
+		}
+		if ( ! isset( $lists[ $open ] ) ) {
+			// Split each argument list once, however many reads it holds.
+			$lists[ $open ] = $stream->args( $open )['ranges'];
+		}
+		// The ranges are in order: find the one holding the read by bisection.
+		$ranges   = $lists[ $open ];
+		$position = 0;
+		$low      = 0;
+		$high     = count( $ranges ) - 1;
+		while ( $low <= $high ) {
+			$mid = intdiv( $low + $high, 2 );
+			if ( $index < $ranges[ $mid ][0] ) {
+				$high = $mid - 1;
+			} elseif ( $index > $ranges[ $mid ][1] ) {
+				$low = $mid + 1;
+			} else {
+				$position = $mid;
+				break;
+			}
+		}
+		// The parameter at this position, or a by-reference variadic one at or before it, takes a reference.
+		if ( isset( $refs['refs'][ $position ] ) || ( $refs['from'] >= 0 && $refs['from'] <= $position ) ) {
+			$by_ref = true;
+			return false;
+		}
+		return true;
 	}
 
 	/**
@@ -939,5 +1077,192 @@ final class Null_Array_Offset_Rule implements Rule {
 				$ctx->report( 'null_array_offset', '8.5', 'deprecated', $stream->at( $index )->line, $data['name'] . '( ' . $first->text );
 			}
 		);
+	}
+}
+
+/**
+ * A return statement inside a finally block, deprecated in PHP 8.6
+ * (https://wiki.php.net/rfc/deprecations_php_8_6#deprecate_returning_from_a_finally_block).
+ * PHP prints the deprecation while compiling the file, for a bare return as
+ * well, so no runtime guard applies. A return in a closure, function or
+ * class declared inside the finally block belongs to that body and is fine.
+ */
+final class Finally_Return_Rule implements Rule {
+	/**
+	 * Stable rule id.
+	 *
+	 * @return string
+	 */
+	public function id(): string {
+		return 'finally_return';
+	}
+
+	/**
+	 * Registers the token listener.
+	 *
+	 * @param Scope_Tracker $tracker Tracker to listen on.
+	 * @param Context       $ctx     Reporting context.
+	 * @return void
+	 */
+	public function subscribe( Scope_Tracker $tracker, Context $ctx ): void {
+		$tracker->on(
+			'token',
+			static function ( array $d, int $index ) use ( $tracker, $ctx ): void {
+				if ( T_RETURN !== $d['token']->id || ! $ctx->applies( '8.6' ) || ! self::in_finally( $tracker->blocks() ) ) {
+					return;
+				}
+				$ctx->report( 'finally_return', '8.6', 'deprecated', $d['token']->line, Body_Statement::text( $ctx->stream(), $index ) );
+			}
+		);
+	}
+
+	/**
+	 * Whether the innermost function-like or class body, or the file, is
+	 * reached through a finally block.
+	 *
+	 * @param array $blocks Open blocks, outermost first.
+	 * @return bool
+	 */
+	private static function in_finally( array $blocks ): bool {
+		for ( $k = count( $blocks ) - 1; $k >= 0; $k-- ) {
+			$kind = $blocks[ $k ]['kind'];
+			if ( 'finally' === $kind ) {
+				return true;
+			}
+			if ( in_array( $kind, array( 'function', 'closure', 'arrow', 'class' ), true ) ) {
+				return false;
+			}
+		}
+		return false;
+	}
+}
+
+/**
+ * A constructor or destructor that returns a value or is a generator,
+ * deprecated in PHP 8.6 (https://wiki.php.net/rfc/deprecate-return-value-from-construct).
+ * A bare return is fine. PHP prints the deprecation while compiling the
+ * file, so no runtime guard applies. Traits count: PHP reports their
+ * constructors too.
+ */
+final class Constructor_Return_Rule implements Rule {
+	/**
+	 * Stable rule id.
+	 *
+	 * @return string
+	 */
+	public function id(): string {
+		return 'constructor_return';
+	}
+
+	/**
+	 * Registers the token listener.
+	 *
+	 * @param Scope_Tracker $tracker Tracker to listen on.
+	 * @param Context       $ctx     Reporting context.
+	 * @return void
+	 */
+	public function subscribe( Scope_Tracker $tracker, Context $ctx ): void {
+		// The namespace as written, for the detail.
+		$ns = '';
+		$tracker->on(
+			'namespace',
+			static function ( array $d ) use ( &$ns ): void {
+				$ns = isset( $d['text'] ) ? ltrim( (string) $d['text'], '\\' ) : '';
+			}
+		);
+		$tracker->on(
+			'token',
+			static function ( array $d, int $index ) use ( $tracker, $ctx, &$ns ): void {
+				$t = $d['token'];
+				if ( ( T_RETURN !== $t->id && T_YIELD !== $t->id && T_YIELD_FROM !== $t->id ) || ! $ctx->applies( '8.6' ) ) {
+					return;
+				}
+				$method = self::method( $tracker );
+				if ( '' === $method ) {
+					return;
+				}
+				$stream = $ctx->stream();
+				$class  = $tracker->current_class();
+				$name   = ( '' === $ns || null === $class || 'anonymous' === $class['kind'] ? '' : $ns . '\\' ) . ( null === $class ? '' : $class['name'] ) . '::' . $method;
+				if ( T_RETURN === $t->id ) {
+					$next = $stream->at( $index + 1 );
+					if ( null === $next || $next->is( ';' ) || T_CLOSE_TAG === $next->id ) {
+						return;
+					}
+					$ctx->report( 'constructor_return', '8.6', 'deprecated', $t->line, $name . ': ' . Body_Statement::text( $stream, $index ) );
+					return;
+				}
+				// One generator deprecation per method, at its first yield.
+				$ctx->report( 'constructor_return', '8.6', 'deprecated', $t->line, $name . ': yield', 'yield:' . ( null === $class ? '' : $class['fqn'] . ':' . $class['line'] ) . '::' . strtolower( $method ) );
+			}
+		);
+	}
+
+	/**
+	 * The method name as written when the innermost body is __construct or
+	 * __destruct of a class, trait or enum, else ''.
+	 *
+	 * @param Scope_Tracker $tracker Tracker.
+	 * @return string
+	 */
+	private static function method( Scope_Tracker $tracker ): string {
+		$blocks = $tracker->blocks();
+		for ( $k = count( $blocks ) - 1; $k >= 1; $k-- ) {
+			$kind = $blocks[ $k ]['kind'];
+			if ( 'closure' === $kind || 'arrow' === $kind || 'class' === $kind ) {
+				return '';
+			}
+			if ( 'function' === $kind ) {
+				if ( 'class' !== $blocks[ $k - 1 ]['kind'] ) {
+					return '';
+				}
+				$func = $tracker->current_function();
+				$name = null === $func || empty( $func['is_method'] ) ? '' : (string) $func['name'];
+				return in_array( strtolower( $name ), array( '__construct', '__destruct' ), true ) ? $name : '';
+			}
+		}
+		return '';
+	}
+}
+
+/**
+ * Source text of the statement starting at a keyword, up to its ';', as the
+ * detail of a body rule.
+ */
+final class Body_Statement {
+	/**
+	 * Most tokens read.
+	 */
+	const MAX_TOKENS = 40;
+
+	/**
+	 * The statement text, clipped.
+	 *
+	 * @param Token_Stream $stream Stream.
+	 * @param int          $start  Index of the keyword.
+	 * @return string
+	 */
+	public static function text( Token_Stream $stream, int $start ): string {
+		$depth = 0;
+		$end   = $start;
+		for ( $i = $start; $i < $start + self::MAX_TOKENS; $i++ ) {
+			$t = $stream->at( $i );
+			if ( null === $t ) {
+				break;
+			}
+			$end = $i;
+			if ( $t->is( '(' ) || $t->is( '[' ) || $t->is( '{' ) ) {
+				++$depth;
+			} elseif ( $t->is( ')' ) || $t->is( ']' ) || $t->is( '}' ) ) {
+				if ( 0 === $depth ) {
+					$end = $i - 1;
+					break;
+				}
+				--$depth;
+			} elseif ( 0 === $depth && ( $t->is( ';' ) || T_CLOSE_TAG === $t->id ) ) {
+				break;
+			}
+		}
+		return Token_Pattern_Rules::clip( Token_Pattern_Rules::join( $stream, $start, max( $start, $end ) ) );
 	}
 }
