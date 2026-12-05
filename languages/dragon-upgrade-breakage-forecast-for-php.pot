@@ -1,0 +1,1568 @@
+# Copyright (C) 2026 Dragon Core
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Dragon Upgrade Breakage Forecast for PHP 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dragon-upgrade-breakage-forecast-for-php\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T06:30:50+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: dragon-upgrade-breakage-forecast-for-php\n"
+
+#. Plugin Name of the plugin
+#: dragon-upgrade-breakage-forecast-for-php.php
+#: admin/views/screen.php:16
+#: includes/class-admin.php:73
+msgid "Dragon Upgrade Breakage Forecast for PHP"
+msgstr ""
+
+#. Description of the plugin
+#: dragon-upgrade-breakage-forecast-for-php.php
+msgid "Check your plugins and themes for code that breaks on PHP 8.1 to 8.5 before you upgrade. Precise, local, no account."
+msgstr ""
+
+#. Author of the plugin
+#: dragon-upgrade-breakage-forecast-for-php.php
+msgid "Dragon Core"
+msgstr ""
+
+#. Author URI of the plugin
+#: dragon-upgrade-breakage-forecast-for-php.php
+msgid "https://dragoncore.ltd"
+msgstr ""
+
+#: admin/views/partials/footer.php:18
+msgid "Delete all data when the plugin is uninstalled"
+msgstr ""
+
+#: admin/views/partials/footer.php:20
+msgid "Save"
+msgstr ""
+
+#: admin/views/partials/footer.php:22
+msgid "Saved."
+msgstr ""
+
+#: admin/views/partials/footer.php:24
+msgid "The setting could not be saved."
+msgstr ""
+
+#: admin/views/partials/footer.php:28
+msgid "Part of the Dragon Core plugin family."
+msgstr ""
+
+#: admin/views/partials/footer.php:28
+msgid "See all plugins"
+msgstr ""
+
+#. translators: %s: PHP version this site runs, for example 8.2.15.
+#: admin/views/partials/header.php:24
+msgid "Your site runs PHP %s."
+msgstr ""
+
+#: admin/views/partials/header.php:27
+msgid "That is already the newest PHP version this checker knows, so there is no newer version to check against."
+msgstr ""
+
+#: admin/views/partials/header.php:29
+msgid "Check readiness for"
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.4.
+#: admin/views/partials/header.php:35
+msgid "PHP %s"
+msgstr ""
+
+#: admin/views/partials/header.php:43
+msgid "Scan again"
+msgstr ""
+
+#: admin/views/partials/header.php:45
+msgid "Start scan"
+msgstr ""
+
+#: admin/views/partials/header.php:52
+msgid "The scan covers plugins, must-use plugins and themes. It reads their code and never runs it."
+msgstr ""
+
+#: admin/views/partials/header.php:53
+msgid "WordPress itself is not checked: WordPress tests its own code against each PHP version."
+msgstr ""
+
+#: admin/views/partials/header.php:54
+msgid "WordPress PHP compatibility"
+msgstr ""
+
+#. translators: %s: how to fix the problem.
+#: admin/views/partials/package-findings.php:40
+#: includes/class-admin.php:125
+msgid "Fix: %s"
+msgstr ""
+
+#: admin/views/partials/package-findings.php:45
+#: includes/class-admin.php:126
+msgid "Read about it in the PHP manual"
+msgstr ""
+
+#: admin/views/partials/package-findings.php:52
+msgid "File"
+msgstr ""
+
+#: admin/views/partials/package-findings.php:53
+msgid "Line"
+msgstr ""
+
+#: admin/views/partials/package-findings.php:54
+msgid "Problem"
+msgstr ""
+
+#: admin/views/partials/package-findings.php:55
+msgid "Detail"
+msgstr ""
+
+#: admin/views/partials/package-findings.php:72
+msgid "Show more findings"
+msgstr ""
+
+#: admin/views/partials/packages.php:23
+msgid "Plugin"
+msgstr ""
+
+#: admin/views/partials/packages.php:24
+msgid "Theme"
+msgstr ""
+
+#: admin/views/partials/packages.php:25
+#: includes/class-package-finder.php:163
+msgid "Must-use plugins"
+msgstr ""
+
+#: admin/views/partials/packages.php:33
+msgid "Plugins and themes"
+msgstr ""
+
+#. translators: %s: number of inactive plugins and themes.
+#: admin/views/partials/packages.php:45
+msgid "%s inactive plugin or theme, not counted in the verdict"
+msgid_plural "%s inactive plugins and themes, not counted in the verdict"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/partials/packages.php:52
+msgid "No active plugins or themes were found."
+msgstr ""
+
+#: admin/views/partials/packages.php:58
+msgid "Name"
+msgstr ""
+
+#: admin/views/partials/packages.php:59
+msgid "Type"
+msgstr ""
+
+#: admin/views/partials/packages.php:60
+msgid "Status"
+msgstr ""
+
+#: admin/views/partials/packages.php:61
+msgid "Verdict"
+msgstr ""
+
+#: admin/views/partials/packages.php:62
+#: includes/class-verdicts.php:348
+msgid "Will break"
+msgstr ""
+
+#: admin/views/partials/packages.php:63
+msgid "Deprecated"
+msgstr ""
+
+#: admin/views/partials/packages.php:64
+msgid "Files checked"
+msgstr ""
+
+#: admin/views/partials/packages.php:65
+msgid "Update"
+msgstr ""
+
+#: admin/views/partials/packages.php:84
+msgid "Must-use"
+msgstr ""
+
+#: admin/views/partials/packages.php:86
+msgid "Active"
+msgstr ""
+
+#: admin/views/partials/packages.php:88
+msgid "Inactive"
+msgstr ""
+
+#: admin/views/partials/packages.php:97
+#: includes/class-verdicts.php:360
+msgid "Not checked"
+msgstr ""
+
+#. translators: %s: number of files that were not checked.
+#: admin/views/partials/packages.php:107
+msgid "%s skipped"
+msgid_plural "%s skipped"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: version number of the available update.
+#: admin/views/partials/packages.php:119
+msgid "Version %s available"
+msgstr ""
+
+#: admin/views/partials/packages.php:121
+msgid "Available"
+msgstr ""
+
+#: admin/views/partials/packages.php:123
+msgid "Not from WordPress.org"
+msgstr ""
+
+#: admin/views/partials/packages.php:125
+msgid "None"
+msgstr ""
+
+#: admin/views/partials/packages.php:128
+msgid "Unknown"
+msgstr ""
+
+#. translators: %s: number of findings.
+#: admin/views/partials/packages.php:142
+msgid "%s finding"
+msgid_plural "%s findings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/partials/progress.php:16
+msgid "Scanning"
+msgstr ""
+
+#: admin/views/partials/progress.php:20
+msgid "Pause"
+msgstr ""
+
+#: admin/views/partials/progress.php:21
+msgid "Resume"
+msgstr ""
+
+#: admin/views/partials/progress.php:22
+msgid "Cancel"
+msgstr ""
+
+#: admin/views/partials/unchecked.php:14
+msgid "The file is too large to read safely."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:15
+msgid "Reading the file would use too much memory."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:16
+msgid "The file or folder could not be read."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:17
+msgid "The file is too complex to check in one go."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:18
+msgid "Checking the file stopped with an error."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:19
+msgid "The folder was not found when the scan reached it."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:20
+msgid "The plugin or theme kept changing while it was being checked; scan again once updates have finished."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:21
+msgid "The list of its classes and functions could not be saved in the database, so its code was not checked. Scan again; if this repeats, the list may be larger than the database accepts (the MySQL max_allowed_packet setting)."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:40
+msgid "Composer's generated platform check was skipped; it only checks the PHP version."
+msgstr ""
+
+#: admin/views/partials/unchecked.php:52
+msgid "Files not checked"
+msgstr ""
+
+#. translators: 1: plugin or theme name, 2: why it was not checked.
+#: admin/views/partials/unchecked.php:60
+msgid "%1$s was not checked. %2$s"
+msgstr ""
+
+#. translators: 1: plugin or theme name, 2: number of files not checked.
+#: admin/views/partials/unchecked.php:75
+msgid "%1$s: %2$s file not checked"
+msgid_plural "%1$s: %2$s files not checked"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: PHP version the scan checked from, 2: PHP version it checked for.
+#: admin/views/partials/verdict.php:21
+#: includes/class-site-health.php:84
+#: includes/class-site-health.php:215
+msgid "Checked the changes from PHP %1$s to %2$s."
+msgstr ""
+
+#: admin/views/partials/verdict.php:28
+msgid "Out of date"
+msgstr ""
+
+#. translators: %s: PHP version the site runs now, for example 8.2.
+#: admin/views/partials/verdict.php:32
+#: includes/class-site-health.php:97
+msgid "Your site now runs PHP %s; scan again"
+msgstr ""
+
+#: admin/views/partials/verdict.php:36
+msgid "The findings below are from that scan."
+msgstr ""
+
+#: admin/views/partials/verdict.php:46
+msgid "Cancelled"
+msgstr ""
+
+#: admin/views/partials/verdict.php:48
+msgid "Failed"
+msgstr ""
+
+#: admin/views/partials/verdict.php:59
+msgid "The scan did not finish, so this verdict covers only what was checked."
+msgstr ""
+
+#. translators: 1: date and time of the scan, 2: PHP version, for example 8.4.
+#: admin/views/partials/verdict.php:71
+msgid "Scanned %1$s for PHP %2$s."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.4.
+#: admin/views/partials/verdict.php:78
+msgid "Scanned for PHP %s."
+msgstr ""
+
+#: admin/views/partials/what-first.php:30
+msgid "What to do first"
+msgstr ""
+
+#: admin/views/partials/what-first.php:38
+#: admin/views/partials/what-first.php:40
+msgid "Inactive, not counted: delete or check before activating"
+msgstr ""
+
+#. translators: %s: version number of the available update.
+#: admin/views/partials/what-first.php:56
+msgid "(version %s)"
+msgstr ""
+
+#: admin/views/screen.php:29
+msgid "Export findings as CSV"
+msgstr ""
+
+#: admin/views/screen.php:34
+msgid "The last scan result could not be read. Start a new scan to check this site again."
+msgstr ""
+
+#: admin/views/screen.php:36
+msgid "No scan yet"
+msgstr ""
+
+#: admin/views/screen.php:37
+msgid "A scan reads the PHP files of every plugin and theme on this site and lists the code that will stop working, or start writing deprecation notices, on the PHP version you choose. Each finding comes with an explanation, a suggested fix and a link to the PHP manual. Nothing on the site changes while it runs."
+msgstr ""
+
+#: includes/class-admin.php:74
+msgid "Upgrade Breakage Forecast for PHP"
+msgstr ""
+
+#. translators: %s: plugin or theme name.
+#: includes/class-admin.php:114
+msgid "Reading %s"
+msgstr ""
+
+#: includes/class-admin.php:115
+msgid "Lost contact with the server. Press Resume to carry on."
+msgstr ""
+
+#: includes/class-admin.php:116
+msgid "A scan is running. Leaving this page stops it until you come back to this screen."
+msgstr ""
+
+#: includes/class-admin.php:117
+msgid "Scan paused."
+msgstr ""
+
+#: includes/class-admin.php:118
+msgid "Scan cancelled. What was found so far is kept."
+msgstr ""
+
+#: includes/class-admin.php:119
+msgid "Another request is working on the scan. Waiting for it to finish."
+msgstr ""
+
+#: includes/class-admin.php:120
+msgid "The scan is in the middle of a step; try again in a moment."
+msgstr ""
+
+#: includes/class-admin.php:121
+msgid "A WP-CLI scan is running. Its progress shows here; you can cancel it."
+msgstr ""
+
+#: includes/class-admin.php:122
+msgid "Click again to cancel"
+msgstr ""
+
+#: includes/class-admin.php:123
+msgid "Your session expired or you no longer have permission. Reload the page."
+msgstr ""
+
+#: includes/class-admin.php:135
+#: includes/class-admin.php:262
+#: includes/class-admin.php:298
+#: includes/class-admin.php:319
+#: includes/class-admin.php:341
+#: includes/class-admin.php:363
+#: includes/class-admin.php:388
+#: includes/class-admin.php:436
+#: includes/class-admin.php:462
+msgid "Permission denied."
+msgstr ""
+
+#: includes/class-admin.php:273
+#: includes/class-scan-job.php:522
+msgid "Choose a PHP version above the one this site runs."
+msgstr ""
+
+#: includes/class-admin.php:467
+msgid "There is no scan result to export."
+msgstr ""
+
+#: includes/class-admin.php:471
+msgid "A scan is still in progress. Export the findings once it has finished."
+msgstr ""
+
+#: includes/class-admin.php:484
+msgid "The export could not be written."
+msgstr ""
+
+#. translators: 1: plugin or theme name, 2: its place in the scan, 3: number of plugins and themes.
+#: includes/class-admin.php:675
+msgid "Reading %1$s (package %2$s of %3$s)"
+msgstr ""
+
+#. translators: 1: plugin or theme name, 2: its files read so far, 3: its files in total, 4: its place in the scan, 5: number of plugins and themes.
+#: includes/class-admin.php:685
+msgid "Reading %1$s: %2$s of %3$s file (package %4$s of %5$s)"
+msgid_plural "Reading %1$s: %2$s of %3$s files (package %4$s of %5$s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin or theme name, 2: its files checked so far, 3: its files in total, 4: its place in the scan, 5: number of plugins and themes.
+#: includes/class-admin.php:696
+msgid "Checking %1$s: %2$s of %3$s file (package %4$s of %5$s)"
+msgid_plural "Checking %1$s: %2$s of %3$s files (package %4$s of %5$s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-explanations.php:56
+msgid "PHP prints no message for this change: the method simply stops running when the object is created."
+msgstr ""
+
+#: includes/class-explanations.php:57
+msgid "PHP's exact wording for this case was not reproduced in our tests, so it is not shown here."
+msgstr ""
+
+#: includes/class-explanations.php:77
+msgid "Call with too few arguments"
+msgstr ""
+
+#: includes/class-explanations.php:79
+msgid "Deprecated way of calling a function"
+msgstr ""
+
+#: includes/class-explanations.php:81
+msgid "__autoload() function"
+msgstr ""
+
+#: includes/class-explanations.php:83
+msgid "Backtick shell operator"
+msgstr ""
+
+#: includes/class-explanations.php:85
+msgid "Semicolon after a case label"
+msgstr ""
+
+#: includes/class-explanations.php:87
+msgid "Deprecated constant"
+msgstr ""
+
+#: includes/class-explanations.php:89
+msgid "Deprecated function"
+msgstr ""
+
+#: includes/class-explanations.php:91
+msgid "${var} inside a string"
+msgstr ""
+
+#: includes/class-explanations.php:93
+msgid "Dynamic property"
+msgstr ""
+
+#: includes/class-explanations.php:95
+msgid "Write to the whole $GLOBALS array"
+msgstr ""
+
+#: includes/class-explanations.php:97
+msgid "$http_response_header variable"
+msgstr ""
+
+#: includes/class-explanations.php:99
+msgid "Implicitly nullable parameter"
+msgstr ""
+
+#: includes/class-explanations.php:101
+msgid "Nested ternary without parentheses"
+msgstr ""
+
+#: includes/class-explanations.php:103
+msgid "Long cast name"
+msgstr ""
+
+#: includes/class-explanations.php:105
+msgid "Null used as an array key"
+msgstr ""
+
+#: includes/class-explanations.php:107
+msgid "\"parent\" in a class without a parent"
+msgstr ""
+
+#: includes/class-explanations.php:109
+msgid "PHP 4 style constructor"
+msgstr ""
+
+#: includes/class-explanations.php:111
+msgid "Removed predefined variable"
+msgstr ""
+
+#: includes/class-explanations.php:113
+msgid "self, parent or static in a callable"
+msgstr ""
+
+#: includes/class-explanations.php:115
+msgid "Removed cast"
+msgstr ""
+
+#: includes/class-explanations.php:117
+msgid "Removed function"
+msgstr ""
+
+#: includes/class-explanations.php:119
+msgid "Optional parameter before a required one"
+msgstr ""
+
+#: includes/class-explanations.php:121
+msgid "Reserved name"
+msgstr ""
+
+#: includes/class-explanations.php:123
+msgid "Missing return type on a method of a built-in interface or class"
+msgstr ""
+
+#: includes/class-explanations.php:125
+msgid "Serializable without __serialize()"
+msgstr ""
+
+#: includes/class-explanations.php:127
+msgid "Static call to a non-static method"
+msgstr ""
+
+#: includes/class-explanations.php:129
+msgid "Curly brace string offset"
+msgstr ""
+
+#: includes/class-explanations.php:131
+msgid "E_USER_ERROR passed to trigger_error()"
+msgstr ""
+
+#: includes/class-explanations.php:133
+msgid "Class named \"_\""
+msgstr ""
+
+#: includes/class-explanations.php:135
+msgid "PHP compatibility issue"
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:275
+msgid "This function was removed in PHP %s. When the code calls it, PHP stops with a fatal error (\"Call to undefined function\") and the page or request that ran it fails. It only happens when that line actually runs, so a feature can look fine until someone uses it."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.1.
+#: includes/class-explanations.php:279
+msgid "PHP %s marked this function as deprecated. It still works, but every call writes a \"Deprecated\" notice to the error log, and a future PHP version is expected to remove it, at which point the call becomes a fatal error."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.4.
+#: includes/class-explanations.php:283
+msgid "PHP %s marked this constant as deprecated. The code keeps working, but each use writes a \"Deprecated\" notice to the error log, and the constant is expected to disappear in a later PHP version."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:287
+msgid "Since PHP %s this function needs more arguments than the code passes. Older PHP versions only wrote a \"Deprecated\" notice; now the call throws an ArgumentCountError, which stops the request with a fatal error unless the code catches it."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.4.
+#: includes/class-explanations.php:291
+msgid "Since PHP %s, calling this function with this number of arguments is deprecated. It still works, but each call writes a \"Deprecated\" notice to the error log, and the behaviour is expected to change or stop in a later version."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:295
+msgid "A function named __autoload() is no longer allowed from PHP %s. PHP refuses to compile the file, so everything that loads it fails with a fatal error, even if the function is never called."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.5.
+#: includes/class-explanations.php:299
+msgid "Text between backticks runs a shell command. PHP %s deprecates this syntax: the file still works, but PHP writes a \"Deprecated\" notice when it compiles the file, and the syntax is expected to be removed."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.5.
+#: includes/class-explanations.php:303
+msgid "A case or default label in a switch ends with a semicolon instead of a colon. PHP accepted both, but PHP %s deprecates the semicolon form and writes a \"Deprecated\" notice when it compiles the file."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.2.
+#: includes/class-explanations.php:307
+msgid "The string uses the ${var} form to insert a variable. PHP %s deprecates it in favour of {$var}: the string still works, but PHP writes a \"Deprecated\" notice when it compiles the file."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.2.
+#: includes/class-explanations.php:311
+msgid "The code stores a value in an object property that the class never declares. From PHP %s each time that happens PHP writes a \"Deprecated\" notice to the error log. It still works today, but PHP plans to turn it into an error."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.1.
+#: includes/class-explanations.php:315
+msgid "From PHP %s the $GLOBALS array is read-only as a whole: only single entries such as $GLOBALS['name'] can be changed. Replacing it or passing it by reference stops the code with a fatal error."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.5.
+#: includes/class-explanations.php:319
+msgid "PHP fills a local $http_response_header variable after an HTTP request made with functions such as file_get_contents(). PHP %s deprecates reading it and writes a \"Deprecated\" notice when it compiles the file."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.4.
+#: includes/class-explanations.php:323
+msgid "A typed parameter has a default of null without saying the type may be null. PHP %s deprecates this shortcut: the code still works, but PHP writes a \"Deprecated\" notice when it compiles the file."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:327
+msgid "Two ternary operators (a ? b : c) are chained without parentheses, which PHP evaluated in a surprising order. From PHP %s this is a fatal error when the file is compiled, so nothing in the file runs."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.5.
+#: includes/class-explanations.php:331
+msgid "The code uses a long cast name such as (integer), (boolean), (double) or (binary). PHP %s deprecates these in favour of the short names; the cast still works, but PHP writes a \"Deprecated\" notice when it compiles the file."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.5.
+#: includes/class-explanations.php:335
+msgid "The code uses null as an array key. PHP silently turned it into an empty string; PHP %s deprecates this and writes a \"Deprecated\" notice each time it happens."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:339
+msgid "The class refers to parent:: but does not extend another class. From PHP %s this is a fatal error when the file is compiled, so nothing in the file runs."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:343
+msgid "The class has a method with the same name as the class, which old PHP treated as its constructor. From PHP %s that method is no longer called when the object is created, so the object is not set up and the code fails later in ways that are hard to trace."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:347
+msgid "The code reads a variable that PHP used to fill in automatically and stopped filling in from PHP %s. The variable is now undefined: PHP logs an \"Undefined variable\" message (a warning from PHP 8.0, a notice before) and the code gets null instead of the value it expects."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.2.
+#: includes/class-explanations.php:351
+msgid "A callback is written as a string or array that starts with self, parent or static, such as \"self::method\". PHP %s deprecates these forms: they still work, but each use writes a \"Deprecated\" notice to the error log."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:355
+msgid "The code uses the (real) or (unset) cast, which PHP %s removed. PHP refuses to compile the file, so everything that loads it fails with a fatal error."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:359
+msgid "A parameter with a default value comes before a parameter without one, so the default can never be used. From PHP %s PHP writes a \"Deprecated\" notice when it compiles the file. The code still runs."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:363
+msgid "A class, interface, trait or function uses a name that PHP %s reserved for the language itself. PHP refuses to compile the file, so everything that loads it fails with a fatal error."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.1.
+#: includes/class-explanations.php:367
+msgid "The class implements a built-in PHP interface (such as ArrayAccess, Countable or Iterator) or extends a built-in PHP class (such as FilterIterator or ArrayObject), but the method does not declare the return type PHP %s added to the method it overrides. The code still works, but PHP writes a \"Deprecated\" notice when it loads the class."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.1.
+#: includes/class-explanations.php:371
+msgid "The class implements the Serializable interface without the newer __serialize() and __unserialize() methods. From PHP %s PHP writes a \"Deprecated\" notice when it loads the class. Serialization still works."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:375
+msgid "A method that is not static is called statically, as Class::method(). PHP 7 only wrote a \"Deprecated\" notice; from PHP %s the call throws an Error that stops the request with a fatal error."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:379
+msgid "The code reads a character or element with curly braces, as $str{0}. PHP %s no longer accepts this syntax and refuses to compile the file, so everything that loads it fails with a fatal error."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.4.
+#: includes/class-explanations.php:383
+msgid "The code stops the request by passing E_USER_ERROR to trigger_error(). PHP %s deprecates this: it still stops the request, but PHP also writes a \"Deprecated\" notice."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.4.
+#: includes/class-explanations.php:387
+msgid "A class is named \"_\". PHP %s deprecates this name, which PHP plans to use for its own syntax, and writes a \"Deprecated\" notice when it compiles the file."
+msgstr ""
+
+#. translators: %s: PHP version, for example 8.0.
+#: includes/class-explanations.php:391
+msgid "This code behaves differently from PHP %s. See the PHP manual for details."
+msgstr ""
+
+#: includes/class-explanations.php:424
+msgid "Replace the call with the alternative listed in the PHP manual, or remove it."
+msgstr ""
+
+#: includes/class-explanations.php:427
+msgid "Replace it with the alternative listed in the PHP manual."
+msgstr ""
+
+#: includes/class-explanations.php:429
+msgid "Rename the function and register it with spl_autoload_register()."
+msgstr ""
+
+#: includes/class-explanations.php:431
+msgid "Replace the backticks with a call to shell_exec(), or avoid running shell commands at all."
+msgstr ""
+
+#: includes/class-explanations.php:433
+msgid "Replace the semicolon after the case or default label with a colon."
+msgstr ""
+
+#: includes/class-explanations.php:435
+msgid "Write {$var} instead of ${var} inside the string."
+msgstr ""
+
+#: includes/class-explanations.php:437
+msgid "Declare the property in the class, or add the #[\\AllowDynamicProperties] attribute to the class."
+msgstr ""
+
+#: includes/class-explanations.php:439
+msgid "Change single entries, as $GLOBALS['name'] = $value, or copy $GLOBALS into a local array and work on the copy."
+msgstr ""
+
+#: includes/class-explanations.php:441
+msgid "Call http_get_last_response_headers() after the request instead of reading the variable."
+msgstr ""
+
+#: includes/class-explanations.php:443
+msgid "Make the type nullable on purpose: write ?Type $param = null."
+msgstr ""
+
+#: includes/class-explanations.php:445
+msgid "Add parentheses to show which ternary runs first, or rewrite it as an if statement."
+msgstr ""
+
+#: includes/class-explanations.php:447
+msgid "Use the short cast name: (int), (bool), (float) or (string)."
+msgstr ""
+
+#: includes/class-explanations.php:449
+msgid "Use an empty string as the key, or check for null before using the value as a key."
+msgstr ""
+
+#: includes/class-explanations.php:451
+msgid "Remove the parent:: call, or make the class extend the class it meant to call."
+msgstr ""
+
+#: includes/class-explanations.php:453
+msgid "Rename the method to __construct(), or add a __construct() method that calls it."
+msgstr ""
+
+#: includes/class-explanations.php:455
+msgid "Use error_get_last() for the last error message, or file_get_contents( 'php://input' ) for the raw request body."
+msgstr ""
+
+#: includes/class-explanations.php:457
+msgid "Use the class name instead, for example array( self::class, 'method' ), or a closure."
+msgstr ""
+
+#: includes/class-explanations.php:459
+msgid "Replace (real) with (float), and (unset) $value with null."
+msgstr ""
+
+#: includes/class-explanations.php:461
+msgid "Remove the default value from the earlier parameter, or move the parameters with defaults to the end."
+msgstr ""
+
+#: includes/class-explanations.php:463
+msgid "Rename the class, interface, trait or function, and update the code that uses it."
+msgstr ""
+
+#: includes/class-explanations.php:465
+msgid "Add the return type the interface declares, or add the #[\\ReturnTypeWillChange] attribute while the code must still run on PHP 8.0 or older."
+msgstr ""
+
+#: includes/class-explanations.php:467
+msgid "Add __serialize() and __unserialize() methods next to serialize() and unserialize()."
+msgstr ""
+
+#: includes/class-explanations.php:469
+msgid "Create an object and call the method on it, or declare the method static if it does not use $this."
+msgstr ""
+
+#: includes/class-explanations.php:471
+msgid "Use square brackets: write $str[0] instead of $str{0}."
+msgstr ""
+
+#: includes/class-explanations.php:473
+msgid "Throw an exception, or call exit() with a message, instead of passing E_USER_ERROR."
+msgstr ""
+
+#: includes/class-explanations.php:475
+msgid "Rename the class and update the code that uses it."
+msgstr ""
+
+#: includes/class-explanations.php:477
+msgid "See the PHP manual page linked below for the replacement."
+msgstr ""
+
+#: includes/class-explanations.php:491
+msgid "Delete it; E_STRICT errors are no longer raised"
+msgstr ""
+
+#: includes/class-explanations.php:493
+msgid "Use Pdo\\Mysql::ATTR_COMPRESS"
+msgstr ""
+
+#: includes/class-explanations.php:495
+msgid "Use Pdo\\Mysql::ATTR_DIRECT_QUERY"
+msgstr ""
+
+#: includes/class-explanations.php:497
+msgid "Use Pdo\\Mysql::ATTR_FOUND_ROWS"
+msgstr ""
+
+#: includes/class-explanations.php:499
+msgid "Use Pdo\\Mysql::ATTR_IGNORE_SPACE"
+msgstr ""
+
+#: includes/class-explanations.php:501
+msgid "Use Pdo\\Mysql::ATTR_INIT_COMMAND"
+msgstr ""
+
+#: includes/class-explanations.php:503
+msgid "Use Pdo\\Mysql::ATTR_LOCAL_INFILE"
+msgstr ""
+
+#: includes/class-explanations.php:505
+msgid "Use Pdo\\Mysql::ATTR_LOCAL_INFILE_DIRECTORY"
+msgstr ""
+
+#: includes/class-explanations.php:507
+msgid "Use Pdo\\Mysql::ATTR_MULTI_STATEMENTS"
+msgstr ""
+
+#: includes/class-explanations.php:509
+msgid "Use Pdo\\Mysql::ATTR_SERVER_PUBLIC_KEY"
+msgstr ""
+
+#: includes/class-explanations.php:511
+msgid "Use Pdo\\Mysql::ATTR_SSL_CA"
+msgstr ""
+
+#: includes/class-explanations.php:513
+msgid "Use Pdo\\Mysql::ATTR_SSL_CAPATH"
+msgstr ""
+
+#: includes/class-explanations.php:515
+msgid "Use Pdo\\Mysql::ATTR_SSL_CERT"
+msgstr ""
+
+#: includes/class-explanations.php:517
+msgid "Use Pdo\\Mysql::ATTR_SSL_CIPHER"
+msgstr ""
+
+#: includes/class-explanations.php:519
+msgid "Use Pdo\\Mysql::ATTR_SSL_KEY"
+msgstr ""
+
+#: includes/class-explanations.php:521
+msgid "Use Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT"
+msgstr ""
+
+#: includes/class-explanations.php:523
+msgid "Use Pdo\\Mysql::ATTR_USE_BUFFERED_QUERY"
+msgstr ""
+
+#: includes/class-explanations.php:525
+msgid "Use Pdo\\Pgsql::ATTR_DISABLE_PREPARES"
+msgstr ""
+
+#: includes/class-explanations.php:527
+msgid "Use Pdo\\Sqlite::ATTR_EXTENDED_RESULT_CODES"
+msgstr ""
+
+#: includes/class-explanations.php:529
+msgid "Use Pdo\\Sqlite::ATTR_OPEN_FLAGS"
+msgstr ""
+
+#: includes/class-explanations.php:531
+msgid "Use Pdo\\Sqlite::ATTR_READONLY_STATEMENT"
+msgstr ""
+
+#: includes/class-explanations.php:533
+msgid "Use Pdo\\Sqlite::DETERMINISTIC"
+msgstr ""
+
+#: includes/class-explanations.php:535
+msgid "Use Pdo\\Sqlite::OPEN_CREATE"
+msgstr ""
+
+#: includes/class-explanations.php:537
+msgid "Use Pdo\\Sqlite::OPEN_READONLY"
+msgstr ""
+
+#: includes/class-explanations.php:539
+msgid "Use Pdo\\Sqlite::OPEN_READWRITE"
+msgstr ""
+
+#: includes/class-explanations.php:541
+msgid "Delete it; the constant has no effect"
+msgstr ""
+
+#: includes/class-explanations.php:543
+msgid "Delete it; the flag has no effect"
+msgstr ""
+
+#: includes/class-explanations.php:545
+msgid "Delete it; the option has no effect"
+msgstr ""
+
+#: includes/class-explanations.php:547
+msgid "Delete the call; CurlHandle objects are freed automatically"
+msgstr ""
+
+#: includes/class-explanations.php:549
+msgid "Delete the call; CurlShareHandle objects are freed automatically"
+msgstr ""
+
+#: includes/class-explanations.php:551
+msgid "Delete the call; GdImage objects are freed automatically"
+msgstr ""
+
+#: includes/class-explanations.php:553
+msgid "Delete the call; OpenSSLAsymmetricKey objects are freed automatically"
+msgstr ""
+
+#: includes/class-explanations.php:555
+msgid "Delete the call; OpenSSLCertificate objects are freed automatically"
+msgstr ""
+
+#: includes/class-explanations.php:557
+msgid "Delete the call; XMLParser objects are freed automatically"
+msgstr ""
+
+#: includes/class-explanations.php:559
+msgid "Delete the call; external entities are disabled by default since libxml 2.9"
+msgstr ""
+
+#: includes/class-explanations.php:561
+msgid "Delete the call; finfo objects are freed automatically"
+msgstr ""
+
+#: includes/class-explanations.php:563
+msgid "Delete the call; no replacement"
+msgstr ""
+
+#: includes/class-explanations.php:565
+msgid "Delete the call; reconnect explicitly if needed"
+msgstr ""
+
+#: includes/class-explanations.php:567
+msgid "Delete the call; the syslog constants are always defined"
+msgstr ""
+
+#: includes/class-explanations.php:569
+msgid "Fetch rows and print them yourself"
+msgstr ""
+
+#: includes/class-explanations.php:571
+msgid "Magic quotes were removed; delete the call"
+msgstr ""
+
+#: includes/class-explanations.php:573
+msgid "Magic quotes were removed; treat the result as false"
+msgstr ""
+
+#: includes/class-explanations.php:575
+msgid "No replacement"
+msgstr ""
+
+#: includes/class-explanations.php:577
+msgid "No replacement; build the pattern yourself"
+msgstr ""
+
+#: includes/class-explanations.php:579
+msgid "Pass array( $object, 'method' ) callables to xml_set_*_handler()"
+msgstr ""
+
+#: includes/class-explanations.php:581
+msgid "Pass the paged-results control to ldap_search()"
+msgstr ""
+
+#: includes/class-explanations.php:583
+msgid "Run KILL through mysqli_query()"
+msgstr ""
+
+#: includes/class-explanations.php:585
+msgid "Run the matching FLUSH statement through mysqli_query()"
+msgstr ""
+
+#: includes/class-explanations.php:587
+msgid "Sort the results in PHP"
+msgstr ""
+
+#: includes/class-explanations.php:589
+msgid "The xmlrpc extension moved to PECL in PHP 8.0"
+msgstr ""
+
+#: includes/class-explanations.php:591
+msgid "Use MT_RAND_MT19937"
+msgstr ""
+
+#: includes/class-explanations.php:593
+msgid "Use NumberFormatter::formatCurrency()"
+msgstr ""
+
+#: includes/class-explanations.php:595
+msgid "Use ZipArchive"
+msgstr ""
+
+#: includes/class-explanations.php:597
+msgid "Use an anonymous function"
+msgstr ""
+
+#: includes/class-explanations.php:599
+msgid "Use call_user_func()"
+msgstr ""
+
+#: includes/class-explanations.php:601
+msgid "Use call_user_func_array()"
+msgstr ""
+
+#: includes/class-explanations.php:603
+msgid "Use date() or IntlDateFormatter"
+msgstr ""
+
+#: includes/class-explanations.php:605
+msgid "Use date_parse_from_format()"
+msgstr ""
+
+#: includes/class-explanations.php:607
+msgid "Use date_sun_info()"
+msgstr ""
+
+#: includes/class-explanations.php:609
+msgid "Use datefmt_set_timezone()"
+msgstr ""
+
+#: includes/class-explanations.php:611
+msgid "Use enchant_dict_add()"
+msgstr ""
+
+#: includes/class-explanations.php:613
+msgid "Use enchant_dict_is_added()"
+msgstr ""
+
+#: includes/class-explanations.php:615
+msgid "Use exif_read_data()"
+msgstr ""
+
+#: includes/class-explanations.php:617
+msgid "Use fgets() or gzgets() with strip_tags()"
+msgstr ""
+
+#: includes/class-explanations.php:619
+msgid "Use foreach()"
+msgstr ""
+
+#: includes/class-explanations.php:621
+msgid "Use gmdate() or IntlDateFormatter"
+msgstr ""
+
+#: includes/class-explanations.php:623
+msgid "Use hash_pbkdf2()"
+msgstr ""
+
+#: includes/class-explanations.php:625
+msgid "Use htmlspecialchars() or strip_tags() with a validation filter"
+msgstr ""
+
+#: includes/class-explanations.php:627
+msgid "Use imagewbmp()"
+msgstr ""
+
+#: includes/class-explanations.php:629
+msgid "Use ini_restore( 'include_path' )"
+msgstr ""
+
+#: includes/class-explanations.php:631
+msgid "Use is_float()"
+msgstr ""
+
+#: includes/class-explanations.php:633
+msgid "Use mb_convert_encoding() or iconv()"
+msgstr ""
+
+#: includes/class-explanations.php:635
+msgid "Use mcrypt_generic_deinit(), or move to openssl or sodium"
+msgstr ""
+
+#: includes/class-explanations.php:637
+msgid "Use mt_rand() / mt_getrandmax() or random_int()"
+msgstr ""
+
+#: includes/class-explanations.php:639
+msgid "Use mysqli or PDO"
+msgstr ""
+
+#: includes/class-explanations.php:641
+msgid "Use mysqli_stmt_execute()"
+msgstr ""
+
+#: includes/class-explanations.php:643
+msgid "Use nl2br( hebrev( $s ) )"
+msgstr ""
+
+#: includes/class-explanations.php:645
+msgid "Use openssl or sodium"
+msgstr ""
+
+#: includes/class-explanations.php:647
+msgid "Use preg_split() or explode()"
+msgstr ""
+
+#: includes/class-explanations.php:649
+msgid "Use session_id() and session_name()"
+msgstr ""
+
+#: includes/class-explanations.php:651
+msgid "Use sqlsrv or PDO_SQLSRV"
+msgstr ""
+
+#: includes/class-explanations.php:653
+msgid "Use stream_set_blocking()"
+msgstr ""
+
+#: includes/class-explanations.php:655
+msgid "Use stream_set_timeout()"
+msgstr ""
+
+#: includes/class-explanations.php:657
+msgid "Use the PQTRANS_* values documented for pg_transaction_status()"
+msgstr ""
+
+#: includes/class-explanations.php:659
+msgid "Use the hash_*() functions"
+msgstr ""
+
+#: includes/class-explanations.php:661
+msgid "Use the literal format D, d M Y H:i:s \\G\\M\\T"
+msgstr ""
+
+#: includes/class-explanations.php:663
+msgid "Use the mb_ereg*() / mb_regex_encoding() / mb_split() names"
+msgstr ""
+
+#: includes/class-explanations.php:665
+msgid "Use the preg_* functions"
+msgstr ""
+
+#: includes/class-explanations.php:667
+msgid "Use the zend.assertions and assert.exception ini settings"
+msgstr ""
+
+#: includes/class-explanations.php:681
+msgid "Pass a second variable to receive the result, as parse_str( $query, $values )."
+msgstr ""
+
+#: includes/class-explanations.php:684
+msgid "Call time() when you need the current timestamp."
+msgstr ""
+
+#: includes/class-explanations.php:686
+msgid "Pass the string to check as the first argument."
+msgstr ""
+
+#: includes/class-explanations.php:689
+msgid "Pass the object, as get_class( $this ), or use self::class or static::class."
+msgstr ""
+
+#: includes/class-explanations.php:693
+msgid "Pass the escape argument explicitly: an empty string turns escaping off, a backslash keeps the old behaviour."
+msgstr ""
+
+#: includes/class-explanations.php:695
+msgid "Pass one object that implements SessionHandlerInterface instead of separate callbacks."
+msgstr ""
+
+#: includes/class-explanations.php:697
+msgid "Use stream_context_set_options() with an array of options."
+msgstr ""
+
+#: includes/class-explanations.php:699
+msgid "Pass a single LDAP URI, or use ldap_connect_wallet() for the Oracle wallet arguments."
+msgstr ""
+
+#: includes/class-explanations.php:701
+msgid "Use ldap_exop_sync() when you need the response data."
+msgstr ""
+
+#: includes/class-explanations.php:703
+msgid "Call get_defined_functions() without an argument."
+msgstr ""
+
+#: includes/class-explanations.php:705
+msgid "Change the call to match the function's current signature in the PHP manual."
+msgstr ""
+
+#: includes/class-scan-job.php:519
+msgid "Choose a PHP version to check from between 7.0 and 8.5."
+msgstr ""
+
+#: includes/class-scan-job.php:525
+msgid "A scan is already in progress."
+msgstr ""
+
+#: includes/class-scan-job.php:540
+msgid "The findings table could not be created, so no scan can run."
+msgstr ""
+
+#: includes/class-scan-job.php:550
+msgid "No plugins or themes were found to scan."
+msgstr ""
+
+#: includes/class-scan-job.php:554
+msgid "The findings of the last scan could not be cleared, so no scan can run."
+msgstr ""
+
+#: includes/class-scan-job.php:560
+msgid "The scan could not be saved."
+msgstr ""
+
+#. translators: 1: PHP version when the scan started, 2: PHP version now.
+#: includes/class-scan-job.php:626
+msgid "The site changed from PHP %1$s to PHP %2$s during the scan. Start a new scan."
+msgstr ""
+
+#: includes/class-scan-job.php:653
+msgid "The scan progress could not be saved."
+msgstr ""
+
+#: includes/class-scan-job.php:709
+#: includes/class-scan-job.php:1572
+msgid "Findings could not be removed from the database, so the scan stopped."
+msgstr ""
+
+#: includes/class-scan-job.php:738
+#: includes/class-scan-job.php:1648
+msgid "The scan progress could not be saved, so the scan stopped."
+msgstr ""
+
+#: includes/class-scan-job.php:792
+#: includes/class-scan-job.php:797
+#: includes/class-scan-job.php:1195
+#: includes/class-scan-job.php:1641
+msgid "Findings could not be written to the database, so the scan stopped."
+msgstr ""
+
+#: includes/class-scan-job.php:859
+msgid "A WP-CLI scan cannot be paused here. Cancel it, or let it finish."
+msgstr ""
+
+#: includes/class-scan-job.php:1141
+msgid "Another request kept the scan locked, so the scan stopped."
+msgstr ""
+
+#: includes/class-scan-job.php:1787
+msgid "The scan is busy saving its progress. Try again in a moment."
+msgstr ""
+
+#: includes/class-site-health.php:30
+msgid "PHP compatibility scan"
+msgstr ""
+
+#: includes/class-site-health.php:57
+msgid "The scan did not finish, so other plugins or themes were not checked. Scan again to check them."
+msgstr ""
+
+#: includes/class-site-health.php:72
+msgid "Scan again for the next PHP version"
+msgstr ""
+
+#. translators: 1: PHP version the last scan checked for, 2: PHP version the site runs
+#: includes/class-site-health.php:75
+msgid "The last scan checked for PHP %1$s and your site now runs PHP %2$s. Scan your plugins and themes for the next PHP version before you upgrade again."
+msgstr ""
+
+#. translators: 1: PHP version the site runs, 2: PHP version the last scan checked for
+#: includes/class-site-health.php:102
+msgid "The last scan does not apply to PHP %1$s. Scan your plugins and themes again for PHP %2$s."
+msgstr ""
+
+#: includes/class-site-health.php:114
+msgid "Nothing was checked; run a scan"
+msgstr ""
+
+#. translators: %s: why nothing was checked, for example "No file of the active plugins and themes could be checked"
+#: includes/class-site-health.php:117
+msgid "The last scan checked nothing. %s. Run a scan again to check your site."
+msgstr ""
+
+#: includes/class-site-health.php:126
+msgid "Scan your plugins and themes for PHP again"
+msgstr ""
+
+#. translators: 1: number of days, 2: PHP version
+#: includes/class-site-health.php:129
+msgid "The last check for PHP %2$s is more than %1$d days old. Plugins and themes change with every update, so scan again."
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-site-health.php:146
+msgid "Not every plugin and theme file could be checked for PHP %s"
+msgstr ""
+
+#. translators: 1: PHP version, 2: what was not checked, for example "2 files could not be checked"
+#: includes/class-site-health.php:151
+msgid "Nothing was found that will break on PHP %1$s, but not everything was checked: %2$s. See the list of files not checked under Tools, Upgrade Breakage Forecast for PHP."
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-site-health.php:163
+msgid "Your plugins and themes were checked for PHP %s. Some of them have deprecation notices to clean up."
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-site-health.php:169
+msgid "Your plugins and themes were checked for PHP %s."
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-site-health.php:177
+msgid "Your plugins and themes were checked for PHP %s"
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-site-health.php:204
+msgid "Some plugins or themes will break on PHP %s"
+msgstr ""
+
+#. translators: 1: number of active plugins or themes, 2: PHP version
+#: includes/class-site-health.php:209
+msgid "%1$s active plugin or theme will break on PHP %2$s. Update or replace it before you upgrade PHP."
+msgid_plural "%1$s active plugins or themes will break on PHP %2$s. Update or replace them before you upgrade PHP."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-site-health.php:234
+msgid "Check your plugins and themes before upgrading PHP"
+msgstr ""
+
+#. translators: 1: PHP version the site runs, 2: recommended PHP version
+#: includes/class-site-health.php:237
+msgid "Your site runs PHP %1$s and WordPress recommends PHP %2$s or newer. Scan your plugins and themes to see which ones will break before you upgrade."
+msgstr ""
+
+#: includes/class-site-health.php:245
+msgid "Your site runs a current PHP version"
+msgstr ""
+
+#. translators: %s: PHP version the site runs
+#: includes/class-site-health.php:248
+msgid "Your site runs PHP %s. Scan your plugins and themes whenever you plan to move to a newer version."
+msgstr ""
+
+#: includes/class-site-health.php:276
+msgid "Security"
+msgstr ""
+
+#: includes/class-site-health.php:283
+msgid "Open Dragon Upgrade Breakage Forecast for PHP"
+msgstr ""
+
+#: includes/class-verdicts.php:134
+#: includes/class-verdicts.php:173
+#: includes/class-verdicts.php:268
+msgid "Nothing was checked"
+msgstr ""
+
+#: includes/class-verdicts.php:135
+msgid "There are no active plugins or themes to check"
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-verdicts.php:144
+#: includes/class-verdicts.php:254
+msgid "Not ready for PHP %s"
+msgstr ""
+
+#. translators: %s: number of active plugins or themes
+#: includes/class-verdicts.php:147
+msgid "%s active plugin or theme will break"
+msgid_plural "%s active plugins or themes will break"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of active plugins and themes checked, 2: number of active plugins and themes
+#: includes/class-verdicts.php:159
+msgid "Scan not finished: %1$s of %2$s active plugin or theme checked"
+msgid_plural "Scan not finished: %1$s of %2$s active plugins and themes checked"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-verdicts.php:163
+msgid "Scan again to check every active plugin and theme"
+msgstr ""
+
+#: includes/class-verdicts.php:174
+msgid "No file of the active plugins and themes could be checked"
+msgstr ""
+
+#. translators: 1: number of plugins or themes, 2: their names, as a list
+#: includes/class-verdicts.php:190
+msgid "%1$s plugin or theme was not checked: %2$s"
+msgid_plural "%1$s plugins or themes were not checked: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files
+#: includes/class-verdicts.php:197
+msgid "%s file could not be checked."
+msgid_plural "%s files could not be checked."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files
+#: includes/class-verdicts.php:204
+msgid "%s file could not be checked"
+msgid_plural "%s files could not be checked"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of active plugins or themes
+#: includes/class-verdicts.php:210
+msgid "%s active plugin or theme has deprecation notices"
+msgid_plural "%s active plugins or themes have deprecation notices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-verdicts.php:214
+msgid "Every active plugin and theme was checked"
+msgstr ""
+
+#. translators: %s: number of files
+#: includes/class-verdicts.php:220
+msgid "%s file needs more memory: raising memory_limit to 256M lets the checker read it."
+msgid_plural "%s files need more memory: raising memory_limit to 256M lets the checker read them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of sites
+#: includes/class-verdicts.php:228
+msgid "Only the first %s site of the network was read to find which plugins and themes are active."
+msgid_plural "Only the first %s sites of the network were read to find which plugins and themes are active."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: PHP version
+#: includes/class-verdicts.php:257
+msgid "Ready for PHP %s, with deprecation notices to clean up"
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-verdicts.php:260
+msgid "Nothing found that will break on PHP %s; deprecation notices to clean up"
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-verdicts.php:263
+msgid "Nothing found that will break on PHP %s"
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-verdicts.php:266
+msgid "Ready for PHP %s"
+msgstr ""
+
+#: includes/class-verdicts.php:344
+msgid "Not everything was checked"
+msgstr ""
+
+#: includes/class-verdicts.php:350
+msgid "Deprecations"
+msgstr ""
+
+#: includes/class-verdicts.php:352
+msgid "Ready"
+msgstr ""
+
+#: includes/class-verdicts.php:354
+msgid "No problems found, some files not checked"
+msgstr ""
+
+#: includes/class-verdicts.php:356
+msgid "Deprecations, some files not checked"
+msgstr ""
+
+#: includes/class-verdicts.php:358
+msgid "Not finished"
+msgstr ""
+
+#: includes/class-verdicts.php:391
+msgid "An update is available: update, then scan again"
+msgstr ""
+
+#: includes/class-verdicts.php:393
+msgid "Not from WordPress.org: ask whoever maintains it"
+msgstr ""
+
+#: includes/class-verdicts.php:395
+msgid "Contact the author with the findings below"
+msgstr ""

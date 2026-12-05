@@ -1,0 +1,67 @@
+/* Dragon Upgrade Breakage Forecast for PHP - screen-specific styles. */
+.dragon-ui #dpcc-progress {
+	margin: 12px 0;
+}
+
+.dragon-ui .dpcc-bar {
+	background: #e5e7eb;
+	border-radius: 4px;
+	height: 10px;
+	overflow: hidden;
+}
+
+.dragon-ui #dpcc-progress-bar {
+	background: #2271b1;
+	height: 100%;
+	transition: width 0.3s ease;
+	width: 0;
+}
+
+.dragon-ui #dpcc-progress-bar.dpcc-indeterminate {
+	animation: dpcc-slide 1.2s linear infinite;
+	width: 30%;
+}
+
+@keyframes dpcc-slide {
+	from { margin-left: -30%; }
+	to { margin-left: 100%; }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.dragon-ui #dpcc-progress-bar.dpcc-indeterminate {
+		animation: none;
+		width: 100%;
+	}
+}
+
+.dragon-ui #dpcc-progress-text,
+.dragon-ui #dpcc-message {
+	margin: 8px 0 0;
+}
+
+.dragon-ui .dpcc-verdict {
+	margin: 16px 0;
+}
+
+.dragon-ui .dpcc-verdict .button {
+	margin-left: 8px;
+}
+
+.dragon-ui .dpcc-findings {
+	margin: 8px 0 0;
+	width: 100%;
+}
+
+.dragon-ui .dpcc-findings td {
+	overflow-wrap: anywhere;
+	vertical-align: top;
+}
+
+.dragon-ui .dpcc-more {
+	margin: 8px 0;
+}
+
+/* WordPress's .button sets display, which would defeat the hidden attribute. */
+.dragon-ui [hidden] {
+	display: none !important;
+}
